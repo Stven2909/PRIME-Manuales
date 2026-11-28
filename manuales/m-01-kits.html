@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-01: Equipos Complementarios (Kits / LdM) | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link" style="margin-bottom:0;">← Volver al Hub</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <span class="card-tag tag-inv">Inventario & Catálogo</span>
+      <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin: 0.5rem 0;">Manual M-01: Vinculación de Equipos Complementarios (Kits / Lista de Materiales)</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">Cómo estructurar un equipo principal para que incluya automáticamente sus cables, bases y accesorios indispensables.</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <div class="alert-box">
+      <div class="alert-title">🎯 Objetivo de este proceso</div>
+      <p style="margin-bottom:0;">Garantizar que todo equipo técnico (Micrófonos, Bocinas, Luces, Estructuras) tenga registrada su composición de accesorios y cables complementarios, manteniendo el catálogo estandarizado y evitando olvidos de cables o bases.</p>
+    </div>
+
+    <h2>Paso a Paso en Odoo 19</h2>
+
+    <div class="step-card">
+      <h3><span class="step-num">1</span> Acceder al Catálogo de Productos</h3>
+      <p>Entra al módulo de <strong>Inventario</strong> y en la barra superior ve a <strong>Productos > Productos</strong>.</p>
+      <p>Localiza y abre la ficha del equipo principal al que deseas asignarle accesorios (ejemplo: <em>Micrófonos Shure, Acoples de aluminio, Amplificadores</em>).</p>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">2</span> Abrir la Lista de Materiales (LdM)</h3>
+      <p>En la parte superior de la ficha del producto, localiza el botón inteligente con el icono de matraz químico: <strong>"Lista de materiales"</strong>.</p>
+      <p>Si el contador está en <strong>0</strong>, haz clic sobre el botón y en la pantalla siguiente presiona el botón morado <strong>"Nuevo"</strong>.</p>
+    </div>
+
+    <div class="step-card" style="border-color: var(--accent);">
+      <h3><span class="step-num">3</span> ⚠️ Regla de Oro: Seleccionar Tipo "Kit"</h3>
+      <p>En el encabezado de la Lista de Materiales:</p>
+      <ul>
+        <li><strong>Producto:</strong> Ya viene seleccionado el equipo principal.</li>
+        <li><strong>Cantidad:</strong> Dejar en <code>1,00 Unidad</code>.</li>
+        <li><strong>Tipo de LdM:</strong> Por defecto Odoo selecciona <em>"Fabricar este producto"</em>. <strong>🛑 ¡Debes cambiarlo obligatoriamente a: 🔘 "Kit"!</strong></li>
+      </ul>
+      <p style="color: var(--accent-light); font-size: 0.95rem;"><em>¿Por qué Kit? PRIME no fabrica ni ensambla equipos desde cero. Al marcar "Kit", el sistema entiende que es un paquete o conjunto de accesorios que acompañan al equipo.</em></p>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">4</span> Añadir los Cables y Accesorios Complementarios</h3>
+      <p>En la pestaña <strong>"Componentes"</strong>, haz clic en <strong>"Añadir una línea"</strong>:</p>
+      <ul>
+        <li>En la columna <strong>Componente</strong>, busca el accesorio (ejemplos reales de PRIME: <em>Cables XLR, Cables de extensiones, Cable Vulcan AUDIOMAX, Bases metálicas</em>).</li>
+        <li>En la columna <strong>Cantidad</strong>, define cuántas unidades lleva por cada unidad del equipo principal (ej. 1 Micrófono = 1 Cable XLR + 1 Pipeta).</li>
+        <li>Repite para cada accesorio complementario.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">5</span> Guardar</h3>
+      <p>Haz clic en el icono de la nube <strong>Guardar</strong> arriba a la izquierda. ¡Listo! El equipo principal ya tiene registrados sus accesorios complementarios.</p>
+    </div>
+
+    <h2>Preguntas Frecuentes y Edición</h2>
+    <h3>¿Cómo edito los accesorios de un equipo que ya tiene lista creada?</h3>
+    <p>Simplemente abres la ficha del equipo, haces clic en el botón superior <strong>"Lista de materiales"</strong>, abres la lista existente y agregas o modificas las líneas necesarias.</p>
+
+    <div style="margin-top: 3rem; text-align: center;">
+      <a href="../index.html" class="back-link" style="font-size: 1.1rem;">← Volver al Centro de Manuales PRIME</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Desarrollado por</span>
+        <strong style="color: #38bdf8;">iMoves Apps Factory</strong>
+        <span>para</span>
+        <strong style="color: #fbbf24;">PRODUCCIONES PRIME</strong>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

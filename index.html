@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Ayuda y Manuales Operativos | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="index.html">
+          <img src="assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">
+          <img src="assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <div class="header-badge">
+        <span>⚡ Odoo 19 Enterprise</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Manuales Operativos <span>PRIME</span></h1>
+    <p>Centro de documentación y guías oficiales para productores, técnicos y gerencia administrativa.</p>
+    
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar manual, proceso, equipo, DTE..." onkeyup="filterCards()">
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div class="section-title">
+      <span>📚</span> Guías y Procesos Disponibles
+    </div>
+
+    <div class="cards-grid" id="cardsGrid">
+
+      <!-- Card: Facturación Electrónica DTE -->
+      <a href="manuales/dte-facturacion.html" class="card" data-tags="dte hacienda factura credito fiscal consumidor kukulcan emision qr pdf">
+        <span class="card-tag tag-dte">Facturación Fiscal</span>
+        <h2 class="card-title">Facturación Electrónica (DTE El Salvador)</h2>
+        <p class="card-desc">Guía completa para la emisión de DTEs ante el Ministerio de Hacienda en Producción (Facturas 01, CCF 03, NC 05) desde Odoo.</p>
+        <div class="card-footer">
+          <span>Ver guía interactiva →</span>
+          <span style="color: var(--text-dim);">8 min</span>
+        </div>
+      </a>
+
+      <!-- Card: M-01 Kits y Accesorios -->
+      <a href="manuales/m-01-kits.html" class="card" data-tags="inventario kit lista materiales ldm cables microfono accesorios acoples componentes">
+        <span class="card-tag tag-inv">Inventario & Catálogo</span>
+        <h2 class="card-title">M-01: Equipos Complementarios (Kits / LdM)</h2>
+        <p class="card-desc">Cómo vincular cables, bases, acoples y accesorios a un equipo principal mediante Listas de Materiales tipo Kit.</p>
+        <div class="card-footer">
+          <span>Ver guía interactiva →</span>
+          <span style="color: var(--text-dim);">4 min</span>
+        </div>
+      </a>
+
+      <!-- Card: M-02 Ajuste de Stock -->
+      <a href="manuales/m-02-stock.html" class="card" data-tags="inventario stock existencias bodega prime quant ajuste conteo cantidad real acoples">
+        <span class="card-tag tag-inv">Inventario & Bodega</span>
+        <h2 class="card-title">M-02: Consulta y Actualización de Stock Real</h2>
+        <p class="card-desc">Paso a paso para consultar existencias en "WH/Bodega PRIME" y registrar unidades físicas de forma segura sin bloqueos.</p>
+        <div class="card-footer">
+          <span>Ver guía interactiva →</span>
+          <span style="color: var(--text-dim);">5 min</span>
+        </div>
+      </a>
+
+      <!-- Card: M-03 Alquileres y Proveedores -->
+      <a href="manuales/m-03-alquiler.html" class="card" data-tags="ventas cotizacion presupuesto alquiler proveedor bloque kukulcan tebas direccion productor">
+        <span class="card-tag tag-ventas">Ventas & Producción</span>
+        <h2 class="card-title">M-03: Asignación de Proveedores en Cotización</h2>
+        <p class="card-desc">Cómo clasificar equipos propios vs. subarrendados (Kukulcán, Tebas, terceros) y el autocompletado de dirección para logística.</p>
+        <div class="card-footer">
+          <span>Ver guía interactiva →</span>
+          <span style="color: var(--text-dim);">5 min</span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Desarrollado con dedicación por</span>
+        <strong style="color: #38bdf8;">iMoves Apps Factory</strong>
+        <span>para</span>
+        <strong style="color: #fbbf24;">PRODUCCIONES PRIME</strong>
+      </div>
+      <div>&copy; 2026 Todos los derechos reservados · Sistema ERP Odoo 19 Enterprise</div>
+    </div>
+  </footer>
+
+  <script>
+    function filterCards() {
+      const input = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+      
+      cards.forEach(card => {
+        const title = card.querySelector('.card-title').innerText.toLowerCase();
+        const desc = card.querySelector('.card-desc').innerText.toLowerCase();
+        const tags = card.getAttribute('data-tags') || '';
+        
+        if (title.includes(input) || desc.includes(input) || tags.includes(input)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

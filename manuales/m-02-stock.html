@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-02: Consulta y Actualización de Stock Real | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link" style="margin-bottom:0;">← Volver al Hub</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <span class="card-tag tag-inv">Inventario & Bodega</span>
+      <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin: 0.5rem 0;">Manual M-02: Consulta y Actualización de Existencias (Stock Real en Bodega PRIME)</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">Cómo verificar cuántas unidades hay en bodega y cómo actualizar las cantidades de forma segura sin bloqueos de registro duplicado.</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <div class="alert-box">
+      <div class="alert-title">📦 Propósito del proceso</div>
+      <p style="margin-bottom:0;">Permite al personal de PRIME verificar cuántas unidades físicas hay de cada equipo en <code>WH/Bodega PRIME</code> y registrar el stock real cuando se adquieren equipos nuevos o se realiza un inventario físico.</p>
+    </div>
+
+    <h2>Paso a Paso en Odoo 19</h2>
+
+    <div class="step-card">
+      <h3><span class="step-num">1</span> Localizar el Producto en el Catálogo</h3>
+      <p>Entra al módulo de <strong>Inventario > Productos > Productos</strong>.</p>
+      <p>En la cuadrícula, cada tarjeta muestra de un vistazo el <strong>"Stock real"</strong> disponible. Abre la ficha del equipo que deseas consultar o ajustar (ej. <em>Acoples de aluminio, Luces Beam, Bocinas</em>).</p>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">2</span> Abrir el Detalle de Ubicaciones</h3>
+      <p>Dentro de la ficha del producto (pestaña <em>"Información general"</em>), ubica en la columna izquierda el campo:</p>
+      <p>👉 <strong>"Cantidad real"</strong> (aparece resaltado en color azul/verde con enlace interactivo).</p>
+      <p>Haz clic directamente sobre el número o enlace de "Cantidad real".</p>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">3</span> Editar la Cantidad en WH/Bodega PRIME</h3>
+      <p>Odoo abre la vista de Ubicaciones del producto:</p>
+      <ul>
+        <li><strong>Ubicación predeterminada:</strong> <code>WH/Bodega PRIME</code>.</li>
+        <li><strong>Columna "Cantidad inventariada":</strong> Es la casilla editable donde se digita el número físico real de equipos existentes.</li>
+      </ul>
+      <p><strong>Procedimiento:</strong> Haz clic en la casilla de cantidad en la fila existente de <code>WH/Bodega PRIME</code>, escribe el nuevo número real (ejemplo: <code>10,00</code>) y presiona Enter o haz clic afuera para guardar.</p>
+      
+      <div class="alert-box" style="margin-top: 1rem; border-color: #38bdf8; background: rgba(56, 189, 248, 0.1);">
+        <strong style="color: #38bdf8;">💡 NOTA DE ORO SOBRE EL BOTÓN "NUEVO":</strong>
+        <p style="margin-bottom:0; font-size: 0.95rem;">No es necesario presionar "Nuevo" si la fila de WH/Bodega PRIME ya existe en el sistema. Presionar "Nuevo" para la misma bodega arrojará un aviso de <em>"Este registro ya existe"</em>.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">4</span> Verificación en la Ficha</h3>
+      <p>Regresa a la ficha del producto (usando las migas de pan arriba). El campo <strong>"Cantidad real"</strong> se actualizará de inmediato mostrando el saldo ingresado.</p>
+    </div>
+
+    <div class="alert-box" style="border-color: #ef4444; background: rgba(239, 68, 68, 0.1);">
+      <div class="alert-title" style="color: #f87171;">⚠️ ADVERTENCIA CRÍTICA: ¿Por qué un producto puede mostrar 0.00 aunque tenga stock?</div>
+      <p><strong>El caso de los Kits vacíos:</strong> Si un producto tiene asignada una <em>Lista de Materiales de tipo Kit</em> que esté <strong>VACÍA</strong> (sin componentes adentro), Odoo 19 forzará automáticamente la "Cantidad real" a <code>0,00</code>, ignorando las unidades físicas reales.</p>
+      <p style="margin-bottom:0;"><strong>Solución:</strong> Si el equipo es un artículo individual (no un kit), ve a su botón superior <em>"Lista de materiales"</em> y <strong>archiva</strong> la lista vacía. El stock físico volverá a reflejarse al instante.</p>
+    </div>
+
+    <h2>Auditoría y Trazabilidad ("Historial")</h2>
+    <p>En la pantalla de Ubicaciones de cada producto, al final de la fila existe el botón 👉 <strong>"Historial"</strong>. Te permite ver la fecha exacta, hora y usuario que realizó cada entrada o salida de inventario en PRIME.</p>
+
+    <div style="margin-top: 3rem; text-align: center;">
+      <a href="../index.html" class="back-link" style="font-size: 1.1rem;">← Volver al Centro de Manuales PRIME</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Desarrollado por</span>
+        <strong style="color: #38bdf8;">iMoves Apps Factory</strong>
+        <span>para</span>
+        <strong style="color: #fbbf24;">PRODUCCIONES PRIME</strong>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

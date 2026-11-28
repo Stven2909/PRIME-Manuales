@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-03: Asignación de Proveedores en Cotización | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link" style="margin-bottom:0;">← Volver al Hub</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <span class="card-tag tag-ventas">Ventas & Producción</span>
+      <h1 style="font-size: 2.25rem; font-weight: 800; color: #fff; margin: 0.5rem 0;">Manual M-03: Asignación de Proveedores y Dirección en Líneas de Cotización</h1>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">Cómo clasificar el origen de cada equipo (Propio vs. Kukulcán, Tebas o Externos) y el autocompletado de dirección física para logística.</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <div class="alert-box">
+      <div class="alert-title">🎯 Propósito del proceso</div>
+      <p style="margin-bottom:0;">Permite al Productor clasificar si un equipo o montaje de evento proviene de la propia empresa (<code>Produccionesprime</code>) o se subarrienda a aliados (<code>Kukulcán</code>, <code>Tebas</code> u otros), garantizando que el sistema autocomplete la dirección física para fletes y la hoja de costos.</p>
+    </div>
+
+    <h2>Paso a Paso en Odoo 19 (Módulo Ventas)</h2>
+
+    <div class="step-card">
+      <h3><span class="step-num">1</span> Abrir o Crear el Presupuesto / Cotización</h3>
+      <p>Entra a <strong>Ventas > Pedidos > Presupuestos</strong> y presiona <strong>"Nuevo"</strong> (o abre un presupuesto existente).</p>
+      <ul>
+        <li>Selecciona el <strong>Cliente</strong> (ejemplo: <em>AEON COMPUTERS S.A. DE C.V.</em>).</li>
+        <li>En el campo <strong>"Productor Responsable"</strong>, abre la lista desplegable y selecciona manualmente al productor encargado de liderar el evento.</li>
+        <li>Verifica condiciones comerciales y fecha del evento.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">2</span> Agregar los Equipos y Servicios en las Líneas</h3>
+      <p>En la pestaña <strong>"Líneas del pedido"</strong>, haz clic en <em>"Añadir un producto"</em>:</p>
+      <ul>
+        <li>En la columna <strong>Bloque / Servicio</strong>, selecciona el equipo (ej. <em>Módulos de tarima, Luces Beam, Consolas</em>).</li>
+        <li>Define la <strong>Cantidad</strong>, <strong>Unidad</strong> y <strong>Precio unitario</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">3</span> Asignar el "Proveedor Bloque" en la Línea</h3>
+      <p>En esa misma fila, desplázate a la derecha hasta la columna 👉 <strong>"Proveedor Bloque"</strong> y selecciona quién suministra el equipo:</p>
+      <ul>
+        <li><strong>Equipo propio de PRIME:</strong> Seleccionar <code>Produccionesprime</code>.</li>
+        <li><strong>Equipo de empresa hermana:</strong> Seleccionar <code>KUKULCAN S.A. DE C.V.</code> o <code>TEBAS S.A. DE C.V.</code></li>
+        <li><strong>Proveedor externo de alquiler:</strong> Seleccionar la empresa proveedora externa.</li>
+      </ul>
+    </div>
+
+    <div class="step-card" style="border-color: #38bdf8;">
+      <h3><span class="step-num">4</span> Autocompletado de la "Dirección del Proveedor"</h3>
+      <p>En cuanto seleccionas el Proveedor Bloque, la columna siguiente: 👉 <strong>"Dirección ..."</strong> (<code>x_studio_direccion_proveedor</code>) se llenará automáticamente con la dirección registrada en el contacto.</p>
+      <div class="alert-box" style="margin-top: 1rem; border-color: #38bdf8; background: rgba(56, 189, 248, 0.1);">
+        <strong style="color: #38bdf8;">💡 REGLAS CLAVE:</strong>
+        <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+          <li>Si el contacto tiene la etiqueta <em>"Proveedor"</em>, su dirección se carga al instante.</li>
+          <li>Si se quita el proveedor, la dirección se limpia automáticamente.</li>
+          <li>La dirección es editable: si el equipo se retira en un punto temporal, el productor puede ajustarla en la línea.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <h3><span class="step-num">5</span> Guardar y "Generar Excel" de Costos</h3>
+      <p>Guarda la cotización. Toda esta información alimentará de forma automática el botón superior: 👉 <strong>"Generar Excel"</strong> (Apps Script de Costos PRIME), desglosando con exactitud los costos por cada proveedor involucrado en el evento.</p>
+    </div>
+
+    <div style="margin-top: 3rem; text-align: center;">
+      <a href="../index.html" class="back-link" style="font-size: 1.1rem;">← Volver al Centro de Manuales PRIME</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Desarrollado por</span>
+        <strong style="color: #38bdf8;">iMoves Apps Factory</strong>
+        <span>para</span>
+        <strong style="color: #fbbf24;">PRODUCCIONES PRIME</strong>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
