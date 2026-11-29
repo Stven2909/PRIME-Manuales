@@ -42,11 +42,13 @@ h2{color:var(--navy);font-size:22px;margin:0 0 8px;display:inline-block;border-b
 ol.steps{padding-left:0;list-style:none;counter-reset:s;display:grid;gap:10px}
 ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
 ol.steps li:before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#111;font-weight:700;display:grid;place-items:center;font-size:13px}
-.tw{overflow-x:auto}
+.tw{overflow-x:auto; margin:1.5rem 0; border-radius:10px; border:1px solid #cbd5e1; box-shadow:0 2px 6px rgba(0,0,0,0.04); background:#ffffff;}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:13.5px}
-th{background:var(--card);text-align:left;font-weight:400;color:var(--mute)}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{font-weight:700}
+th{background:linear-gradient(180deg, #1e293b 0%, #0f172a 100%);text-align:left;font-weight:700;color:#f8fafc;padding:11px 14px;letter-spacing:0.02em;text-transform:uppercase;font-size:12.5px;}
+th,td{padding:10px 14px;border-bottom:1px solid #e2e8f0;vertical-align:middle}
+tbody tr:nth-child(even){background-color:#f8fafc;}
+tbody tr:hover{background-color:#f1f5f9;}
+td:first-child{font-weight:700; color:#0f172a;}
 #q{width:100%;font:inherit;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:12px}
 details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--navy);list-style:none}

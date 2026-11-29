@@ -148,36 +148,39 @@
     </div>
 
     <h2>Tabla de Control Técnico y Hallazgos de Auditoría</h2>
-    <div class="step-card" style="padding:1.25rem;">
-      <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
+    <div class="table-container">
+      <table class="table-custom">
         <thead>
-          <tr style="border-bottom:2px solid var(--border); text-align:left;">
-            <th style="padding:0.6rem 0.5rem;">Elemento</th>
-            <th style="padding:0.6rem 0.5rem;">Comportamiento en Odoo 19</th>
-            <th style="padding:0.6rem 0.5rem;">Implicación Operativa</th>
+          <tr>
+            <th>Elemento</th>
+            <th>Comportamiento en Odoo 19</th>
+            <th>Implicación Operativa</th>
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.65rem 0.5rem; font-weight:700;">Selector de Producto</td>
-            <td style="padding:0.65rem 0.5rem;">Dominio activo bajo la categoría raíz <code>PROPIOS</code>.</td>
-            <td style="padding:0.65rem 0.5rem;">Se pueden elegir productos de cualquier subcategoría propia (Audio, Luces, Estructuras).</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.65rem 0.5rem; font-weight:700;">Stock Disponible</td>
-            <td style="padding:0.65rem 0.5rem;">Compara contra el stock global de la ficha.</td>
-            <td style="padding:0.65rem 0.5rem;">Refleja existencias globales; verificar siempre que estén en <code>WH/Bodega PRIME</code>.</td>
-          </tr>
-          <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.65rem 0.5rem; font-weight:700;">Exceso de Cantidad</td>
-            <td style="padding:0.65rem 0.5rem;">Publica nota en el Chatter: <em>"Scouting temprano, solo aviso"</em>.</td>
-            <td style="padding:0.65rem 0.5rem;">Alerta temprana que no bloquea la línea ni reserva stock.</td>
+          <tr>
+            <td><strong>Selector de Producto</strong></td>
+            <td>Dominio activo bajo la categoría raíz <code>PROPIOS</code>.</td>
+            <td>Se pueden elegir productos de cualquier subcategoría propia (Audio, Luces, Estructuras).</td>
           </tr>
           <tr>
-            <td style="padding:0.65rem 0.5rem; font-weight:700;">Ficha PDF</td>
-            <td style="padding:0.65rem 0.5rem;">Reporte QWeb de 1 página descargable.</td>
-            <td style="padding:0.65rem 0.5rem;">Se descarga en el navegador; no se archiva en los adjuntos del artículo.</td>
+            <td><strong>Stock Disponible</strong></td>
+            <td>Compara contra el stock global de la ficha.</td>
+            <td>Refleja existencias globales; verificar siempre que estén en <code>WH/Bodega PRIME</code>.</td>
           </tr>
+          <tr>
+            <td><strong>Exceso de Cantidad</strong></td>
+            <td>Publica nota en el Chatter: <em>"Scouting temprano, solo aviso"</em>.</td>
+            <td>Alerta temprana que no bloquea la línea ni reserva stock.</td>
+          </tr>
+          <tr>
+            <td><strong>Ficha PDF</strong></td>
+            <td>Reporte QWeb de 1 página descargable.</td>
+            <td>Se descarga en el navegador; no se archiva en los adjuntos del artículo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
         </tbody>
       </table>
     </div>
