@@ -105,10 +105,14 @@ header {
 }
 
 .logo-item {
-  height: 44px;
+  height: 48px;
   width: auto;
   object-fit: contain;
   transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logo-item.logo-prime-header {
+  height: 52px;
 }
 
 .logo-item:hover {
@@ -117,9 +121,9 @@ header {
 }
 
 .logo-divider {
-  width: 1px;
-  height: 28px;
-  background-color: var(--border);
+  width: 1.5px;
+  height: 32px;
+  background-color: #cbd5e1;
 }
 
 .header-badge {
