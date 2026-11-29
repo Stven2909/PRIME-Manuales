@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-09: Gestión de Contactos, Proveedores y Empleados PRIME | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html" class="logo-link">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link">← Volver al Portal</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <div class="article-meta">
+        <span class="card-tag tag-admin">Administración & Datos Maestros</span>
+        <span class="card-code">M-09</span>
+      </div>
+      <h1>Manual M-09: Gestión de Contactos, Proveedores y Empleados PRIME</h1>
+      <p class="subtitle">Estandarización de la base maestra transversal: reglas de control de duplicados (CON-04), vista depurada (CON-01), datos bancarios corporativos (CON-06) y sincronización de personal (GAS-05).</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <!-- SECCIÓN 1: Propósito y Resumen Ejecutivo -->
+    <div class="alert-box">
+      <div class="alert-title">🎯 Propósito y Resumen Ejecutivo</div>
+      <p>Establecer el protocolo maestro para el registro, consulta y mantenimiento de clientes corporativos, instituciones públicas, proveedores técnicos (Kukulcán, Tebas, terceros), staff eventual y productores fijos en Odoo 19 Enterprise. <strong>El contacto es la puerta de entrada al sistema</strong>: si se crea con errores, se desordenan Ventas, Facturación DTE, Inventario y Gastos.</p>
+    </div>
+
+    <!-- Resumen en 4 pilares -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:2rem;">
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">1</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Vista Lista Limpia (CON-01)</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">4 columnas exactas: Nombre, Correo electrónico, Teléfono y Etiquetas, sin campos ruidosos ni contadores excesivos.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">2</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Candado Anti-Duplicados (CON-04)</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Bloqueo obligatorio al guardar por coincidencia en Nombre o Correo (<code>ilike + strip</code>). DUI y teléfono no bloquean.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">3</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Sincronización Personal (GAS-05)</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Staff eventual en Contactos y productores fijos en Empleados. Crear etiqueta <em>Empleado PRIME</em> genera su ficha interna.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">4</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Datos Bancarios Empresa (CON-06)</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Sección contable en empresas con Banco, Cuenta, Tipo y Titular para pagos a proveedores y transferencias.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: Vista de Lista Limpia (CON-01) -->
+    <h2>1. Vista de Lista Depurada y Columnas Oficiales (CON-01)</h2>
+    <p>Para agilizar la búsqueda diaria y evitar sobrecarga visual al equipo de cuentas claves y productores, la vista tipo lista de <strong>Contactos (<code>res.partner</code>)</strong> está configurada con las únicas 4 columnas esenciales:</p>
+
+    <div class="table-container">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Columna Visible</th>
+            <th>Campo Técnico</th>
+            <th>Criterio Operativo en PRODUCCIONES PRIME</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nombre</strong></td>
+            <td><code>name</code></td>
+            <td>Razón social completa de la empresa o nombre del contacto individual.</td>
+          </tr>
+          <tr>
+            <td><strong>Correo electrónico</strong></td>
+            <td><code>email</code></td>
+            <td>Canal oficial para envío de cotizaciones, reportes y emisión de facturación DTE.</td>
+          </tr>
+          <tr>
+            <td><strong>Teléfono</strong></td>
+            <td><code>phone</code></td>
+            <td>Número directo de coordinación en campo o gerencia de compras.</td>
+          </tr>
+          <tr>
+            <td><strong>Etiquetas</strong></td>
+            <td><code>category_id</code></td>
+            <td>Segmentación clave: <em>Cliente, Proveedor Bloque, Empleado PRIME, Staff Eventual, Gobierno</em>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert-box info">
+      <div class="alert-title">🧹 Campos y Filtros Ocultos por Auditoría</div>
+      <p>Se ocultaron las insignias numéricas del extremo derecho (reuniones, ventas, oportunidades acumuladas), el reloj de actividades y el selector de país. Asimismo, en el buscador se removió el filtro de "Archivados" para mantener el foco en contactos comerciales y operativos vigentes.</p>
+    </div>
+
+    <!-- SECCIÓN 3: Reglas de Duplicados (CON-04) -->
+    <h2>2. Reglas Estrictas de Duplicados (CON-04)</h2>
+    <p>Para garantizar que la base de clientes y proveedores no se contamine con registros repetidos, PRODUCCIONES PRIME cuenta con una automatización que evalúa cada guardado o edición:</p>
+
+    <div class="table-container">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Campo Evaluado</th>
+            <th>Acción del Sistema</th>
+            <th>Comportamiento en Pantalla</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Nombre</strong></td>
+            <td><span style="color:#b91c1c; font-weight:700;">BLOQUEO ESTRICTO</span></td>
+            <td>Lanza <code>UserError</code> si ya existe un contacto con el mismo nombre (búsqueda insensible a mayúsculas y espacios con <code>ilike + strip</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>Correo electrónico</strong></td>
+            <td><span style="color:#b91c1c; font-weight:700;">BLOQUEO ESTRICTO</span></td>
+            <td>Impide guardar si el email ya pertenece a otro registro activo.</td>
+          </tr>
+          <tr>
+            <td><strong>DUI / NIT / NRC</strong></td>
+            <td><span style="color:#0369a1; font-weight:600;">PERMITE GUARDAR</span></td>
+            <td>Muestra únicamente el banner informativo de advertencia de Odoo, pero permite registrar sucursales del mismo cliente.</td>
+          </tr>
+          <tr>
+            <td><strong>Teléfono o Dirección</strong></td>
+            <td><span style="color:#0369a1; font-weight:600;">PERMITE GUARDAR</span></td>
+            <td>Permite guardar sin restricciones (ideal para empresas con conmutadores o sedes compartidas).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECCIÓN 4: Personal del Evento (GAS-05) -->
+    <h2>3. Gestión y Sincronización de Personal (GAS-05)</h2>
+    <p>En el flujo de eventos, la asignación de personal para viáticos y logística sigue una regla de doble vía entre <strong>Contactos</strong> y <strong>Empleados</strong>:</p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <span class="step-title">Staff Eventual vs. Productores Fijos</span>
+      </div>
+      <ul>
+        <li><strong>Staff Eventual (Técnicos por Evento):</strong> Son utileros, operadores de audio/luces eventuales y choferes contratados por jornada. Se registran únicamente en <strong>Contactos (<code>res.partner</code>)</strong> con la etiqueta <em>Staff Eventual</em>.</li>
+        <li><strong>Productores Fijos (Planilla PRIME):</strong> Son directores técnicos, ejecutivos y administrativos en planilla permanente. Viven en <strong>Empleados (<code>hr.employee</code>)</strong>.</li>
+      </ul>
+      <div class="alert-box info" style="margin-top:0.75rem; margin-bottom:0;">
+        <p style="font-size:0.85rem; margin:0;"><strong>Sincronización Automática:</strong> Al crear un Contacto y asignarle la etiqueta <strong>«Empleado PRIME»</strong>, el sistema genera de forma automática su ficha de empleado en el módulo de Empleados, vinculando su usuario y cargo.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 5: Datos Bancarios de Empresa (CON-06) -->
+    <h2>4. Datos Bancarios Corporativos (CON-06)</h2>
+    <p>Para liquidar pagos a proveedores técnicos y permitir transferencias de cobro, la ficha de contacto cuenta con una sección especializada:</p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <span class="step-title">Campos Contables en la Ficha de Empresa</span>
+      </div>
+      <p>Cuando el contacto está marcado como <strong>Es una compañía</strong> (<code>is_company = True</code>), en la pestaña <strong>Contabilidad</strong> se habilitan los 4 campos bancarios:</p>
+      <ul>
+        <li><strong>Banco (<code>x_studio_banco</code>):</strong> Selección del catálogo bancario salvadoreño (ej. Banco Agrícola, BAC Credomatic, Banco Cuscatlán).</li>
+        <li><strong>Número de Cuenta (<code>x_studio_numero_de_cuenta</code>):</strong> Cuenta bancaria para abono o débito.</li>
+        <li><strong>Tipo de Cuenta (<code>x_studio_tipo_de_cuenta</code>):</strong> Selección entre <em>Ahorro</em>, <em>Corriente</em> u <em>Otros</em>.</li>
+        <li><strong>Titular de la Cuenta (<code>x_studio_titular_de_la_cuenta</code>):</strong> Razón social o nombre legal exacto de la cuenta.</li>
+      </ul>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:0.5rem;"><em>Estos campos son idénticos a los del bloque de datos bancarios de cotizaciones (S00081/S00095), garantizando trazabilidad entre comercial y pagos.</em></p>
+    </div>
+
+    <!-- SECCIÓN 6: Smart Buttons Condicionales (CON-05) -->
+    <h2>5. Smart Buttons Condicionales (CON-05)</h2>
+    <p>Para evitar saturación en el encabezado del contacto, los 7 Smart Buttons nativos están condicionados para mostrarse solo cuando existen transacciones reales asociadas:</p>
+
+    <div class="table-container">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Botón Estadístico</th>
+            <th>Campo de Conteo</th>
+            <th>Comportamiento Visual</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Oportunidades</strong></td>
+            <td><code>opportunity_count</code></td>
+            <td>Visible solo si tiene ≥ 1 oportunidad en CRM. Si es 0, permanece oculto.</td>
+          </tr>
+          <tr>
+            <td><strong>Ventas / Cotizaciones</strong></td>
+            <td><code>sale_order_count</code></td>
+            <td>Visible solo si el cliente tiene cotizaciones o pedidos registrados.</td>
+          </tr>
+          <tr>
+            <td><strong>Facturación</strong></td>
+            <td><code>total_invoiced</code></td>
+            <td>Visible solo si existen facturas o DTEs emitidos.</td>
+          </tr>
+          <tr>
+            <td><strong>Reuniones</strong></td>
+            <td><code>meeting_count</code></td>
+            <td>Muestra citas del calendario sincronizadas con el cliente.</td>
+          </tr>
+          <tr>
+            <td><strong>Compras</strong></td>
+            <td><code>purchase_order_count</code></td>
+            <td>Visible exclusivamente en proveedores con órdenes de compra activas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECCIÓN 7: Preguntas Frecuentes y Troubleshooting -->
+    <h2>6. Preguntas Frecuentes y Buenas Prácticas</h2>
+
+    <div class="faq-item">
+      <h4>¿Qué hacer si Odoo rechaza guardar un contacto porque el nombre ya existe?</h4>
+      <p>Revise si el cliente ya está registrado. Si se trata de una sucursal, agregue el distintivo de sede al nombre (ej. <em>"AEON COMPUTERS - Sucursal Escalón"</em>) para mantener diferenciación contable y evitar duplicidad de razón social.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>¿Cómo configurar un proveedor para que aparezca en el bloque de alquileres de cotizaciones (M-03)?</h4>
+      <p>Asegúrese de marcar la casilla <strong>Proveedor</strong> en la pestaña de Compras del contacto y asignarle la etiqueta <em>Proveedor Bloque</em> (ej. Kukulcán, Tebas o Tulum). De esta forma estará disponible para costeo directo en presupuestos.</p>
+    </div>
+
+    <!-- Navegación entre manuales -->
+    <div style="display:flex; justify-content:space-between; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+      <a href="m-08-aprobaciones-apr01.html" class="back-link">← Anterior: M-08 Aprobaciones APR-01</a>
+      <a href="../index.html" class="back-link" style="color:var(--primary); font-weight:600;">Volver al Portal Principal ↗</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="margin-top:3rem; padding:2rem 0; background:var(--bg-subtle); border-top:1px solid var(--border); text-align:center;">
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">
+      © 2026 PRODUCCIONES PRIME, S.A. DE C.V. — Sistema de Gestión Operativa Odoo 19 Enterprise. Implementado por <a href="https://i-moves.com" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none;">iMoves Apps Factory</a>.
+    </p>
+  </footer>
+
+</body>
+</html>
