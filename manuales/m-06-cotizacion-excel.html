@@ -178,7 +178,43 @@
       <p style="font-size:0.95rem; color:var(--text-secondary);">Si la conexión tarda más de lo normal, no presiones el botón repetidamente; espera unos segundos o recarga la página en Odoo (F5) para que aparezca el botón azul "Ver cotización Excel".</p>
     </div>
 
-    <!-- SECCIÓN 5: Buenas Prácticas -->
+    <!-- SECCIÓN 5: Troubleshooting / Resolución de Problemas -->
+    <h2>Guía de Resolución de Problemas (Troubleshooting)</h2>
+
+    <div class="step-card">
+      <h4 style="color:#b91c1c; margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;">
+        <span>⚠️</span> ¿Por qué sale en Google Drive: "No se pudo abrir el archivo en este momento"?
+      </h4>
+      <p style="font-size:0.925rem; color:var(--text-secondary); margin-bottom:0.5rem;">
+        Esta pantalla se debe a dos posibles causas comunes comprobadas en la operación:
+      </p>
+      <ul>
+        <li>
+          <strong>Causa A (Archivo aún en procesamiento):</strong> Si hiciste clic antes de que Google terminara de clonar la plantilla e inyectar las líneas, Drive rechaza la apertura inmediata.<br>
+          <strong style="color:var(--imoves-blue);">Solución:</strong> Cierra esa pestaña, espera 15 segundos, recarga la cotización en Odoo con <code>F5</code> y presiona el botón azul <strong>«Ver cotización Excel»</strong>.
+        </li>
+        <li style="margin-top:0.5rem;">
+          <strong>Causa B (Sesión de Google incorrecta en el navegador):</strong> Por seguridad financiera, las cotizaciones se comparten exclusivamente con cuentas corporativas autorizadas (<code>@produccionesprime.com</code>). Si en tu navegador tienes abierta como principal una cuenta personal de Gmail (<code>@gmail.com</code>), Drive bloqueará el acceso.<br>
+          <strong style="color:var(--imoves-blue);">Solución:</strong> En la esquina superior derecha de la ventana de Google Drive, cambia a tu perfil con la cuenta institucional de PRIME.
+        </li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <h4 style="color:#92400e; margin-bottom:0.6rem; display:flex; align-items:center; gap:0.4rem;">
+        <span>🔄</span> ¿Qué hacer si el botón se queda en "Generando..." de forma persistente?
+      </h4>
+      <p style="font-size:0.925rem; color:var(--text-secondary); margin-bottom:0.5rem;">
+        Si tras 1 o 2 minutos la vista no cambia:
+      </p>
+      <ol style="padding-left:1.5rem; font-size:0.925rem; color:var(--text-secondary); margin-bottom:0;">
+        <li>Presiona <code>F5</code> en tu navegador para actualizar la cotización en Odoo.</li>
+        <li>Si se restablece el botón «Generar Excel», vuélvelo a presionar.</li>
+        <li>Si hubo intermitencia de red con Google, el <strong>Worker automático horario</strong> procesará las cotizaciones en estado pendiente en su siguiente ciclo.</li>
+      </ol>
+    </div>
+
+    <!-- SECCIÓN 6: Buenas Prácticas -->
     <h2>Buenas Prácticas Operativas</h2>
 
     <div class="alert-box">
