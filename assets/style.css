@@ -815,6 +815,116 @@ code, .tech-chip {
   color: #0f172a;
 }
 
+/* ==========================================================================
+   Tablas Estilizadas Corporativas PRIME
+   ========================================================================== */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+}
+
+.table-custom {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.table-custom thead {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #ffffff;
+}
+
+.table-custom thead th {
+  padding: 0.9rem 1.1rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: none;
+  color: #f8fafc;
+}
+
+.table-custom tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  transition: background-color 0.15s ease;
+}
+
+.table-custom tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+.table-custom tbody tr:hover {
+  background-color: #f1f5f9;
+}
+
+.table-custom tbody tr:last-child {
+  border-bottom: none;
+}
+
+.table-custom td {
+  padding: 1rem 1.1rem;
+  vertical-align: middle;
+  color: #334155;
+}
+
+.table-custom td strong {
+  color: #0f172a;
+}
+
+/* ==========================================================================
+   Botones de Acción y Enlaces Destacados
+   ========================================================================== */
+.btn-action-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(2, 132, 199, 0.3);
+  transition: all 0.2s ease;
+  border: 1px solid #0284c7;
+}
+
+.btn-action-primary:hover {
+  background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.4);
+}
+
+.btn-action-prime {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(217, 119, 6, 0.3);
+  transition: all 0.2s ease;
+  border: 1px solid #d97706;
+}
+
+.btn-action-prime:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(217, 119, 6, 0.4);
+}
+
 /* Responsive */
 @media (max-width: 768px) {
   .hero h1 {
