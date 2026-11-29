@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-07: Solicitud, Desglose y Liquidación de Gastos de Evento | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html" class="logo-link">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link">← Volver al Portal</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <div class="article-meta">
+        <span class="card-tag tag-operaciones">Gastos & Operaciones</span>
+        <span class="card-code">M-07</span>
+      </div>
+      <h1>Manual M-07: Solicitud, Desglose y Liquidación de Gastos de Evento</h1>
+      <p class="subtitle">Flujo integral desde el botón «Solicitar Gasto» en el Pedido de Venta, registro estructurado de viáticos y personal eventual, control por umbrales APR-01 y reporte oficial de liquidación.</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <!-- SECCIÓN 1: Propósito y Resumen Ejecutivo -->
+    <div class="alert-box">
+      <div class="alert-title">🎯 Propósito y Resumen Ejecutivo</div>
+      <p>Establecer el procedimiento estándar para solicitar, desglosar, aprobar y liquidar los costos directos de producción de un evento (viáticos, hoteles, combustible, alimentación, fletes, personal eventual y suministros de emergencia) sin perder el detalle de cada concepto y garantizando la aprobación previa de la dirección según las políticas de PRODUCCIONES PRIME.</p>
+    </div>
+
+    <!-- Resumen en 4 pasos rápidos -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom:2rem;">
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">1</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Disparo desde Ventas</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Al confirmar el Pedido de Venta, se habilita el botón superior <strong>«Solicitar Gasto»</strong> que crea el registro pre-configurado.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">2</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Desglose Estructurado</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Uso de cabecera obligatoria <em>Gasto Consolidado de Evento</em> y captura de conceptos en la tabla de detalle con su personal asignado.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">3</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Aprobación APR-01</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Validación por monto: &lt; $1,000 (Ricardo + Adriana) o ≥ $1,000 (Carlos López) con bloqueo estricto en Odoo.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">4</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Reporte y Firmas</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Emisión del PDF de liquidación (GAS-08) con 3 firmas físicas: Elaborado, Revisado y Autorizado para desembolso.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: Disparo Automático desde Ventas -->
+    <h2>1. Disparo Automático desde el Pedido de Venta</h2>
+    <p>Para agilizar la operación y evitar errores de digitación de códigos o nombres de proyectos, el productor no necesita ir manualmente al módulo de Gastos para empezar una solicitud:</p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <span class="step-title">Confirmar el Pedido de Venta en Odoo</span>
+      </div>
+      <p>Cuando el cliente aprueba la cotización, el comercial o productor hace clic en <strong>Confirmar</strong> en el presupuesto (ejemplo: <code>S00095</code>). El documento cambia de estado a <strong>Pedido de venta</strong>.</p>
+      <p>Inmediatamente, en la barra superior de acciones, se hace visible el botón <strong>«Solicitar Gasto»</strong> junto a las opciones operativas del evento.</p>
+      <div style="margin: 1.25rem 0; text-align: center;">
+        <img src="../assets/images/m07-boton-solicitar-gasto.jpg" alt="Botón Solicitar Gasto en Pedido de Venta S00095" style="max-width:100%; border-radius:8px; border:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.4rem;">Figura 1: Botón «Solicitar Gasto» habilitado en la cabecera del Pedido de Venta confirmado (S00095).</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <span class="step-title">Generación del Gasto Maestro Vinculado</span>
+      </div>
+      <p>Al hacer clic en <strong>«Solicitar Gasto»</strong>, la Server Action de Odoo ejecuta de inmediato:</p>
+      <ul>
+        <li>Abre el formulario de <strong>Gastos</strong> en estado <em>Borrador</em>.</li>
+        <li>Completa automáticamente el <strong>Título</strong>: <code>Gasto Evento: [Número de Pedido]</code> (ej. <em>Gasto Evento: S00095</em>).</li>
+        <li>Asigna por defecto la categoría maestra <strong><code>[GC-EVENTO] Gasto Consolidado de Evento</code></strong>.</li>
+        <li>Vincula el campo de contexto <strong>Evento</strong> (enlazado a la Oportunidad / CRM correspondiente).</li>
+      </ul>
+      <div style="margin: 1.25rem 0; text-align: center;">
+        <img src="../assets/images/m07-formulario-gasto.png" alt="Formulario de Gasto Consolidado de Evento prellenado" style="max-width:100%; border-radius:8px; border:1px solid var(--border); box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+        <p style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.4rem;">Figura 2: Formulario inicial de gasto maestro vinculado automáticamente a la orden S00095.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: Estructura del Gasto Consolidado -->
+    <h2>2. Estructura del Gasto Consolidado (GAS-03 / GAS-04)</h2>
+    <p>En Odoo 19 Enterprise SaaS ya no existe el antiguo modelo de <code>hr.expense.sheet</code>. Por tanto, PRODUCCIONES PRIME utiliza una arquitectura de <strong>Gasto Maestro + Tabla Custom de Detalle</strong>:</p>
+
+    <div class="alert-box info">
+      <div class="alert-title">📌 Regla de Oro: La Cabecera No se Modifica Directamente</div>
+      <p>La categoría obligatoria de la cabecera es siempre <strong>Gasto Consolidado de Evento</strong> (ID 397, costo $0.00). El monto total del gasto <strong>se calcula automáticamente</strong> sumando las líneas de la tabla inferior. Nunca intente sobrescribir el total en la cabecera.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <span class="step-title">Llenado de la Tabla de Conceptos y Viáticos</span>
+      </div>
+      <p>En la parte inferior del formulario, dentro de la tabla de detalle, el productor hace clic en <strong>«Añadir una línea»</strong> para cada desembolso requerido:</p>
+      <div class="table-container" style="margin-top:1rem;">
+        <table class="table-custom">
+          <thead>
+            <tr>
+              <th>Columna</th>
+              <th>Tipo de Dato</th>
+              <th>Descripción y Comportamiento</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Categoría</strong></td>
+              <td>Desplegable</td>
+              <td>Seleccione el rubro: <em>Alimentación, Combustible, Hospedaje / Hotel, Transporte / Pasajes, Insumos de Mantenimiento</em> o <em>Ferretería</em>.</td>
+            </tr>
+            <tr>
+              <td><strong>Concepto</strong></td>
+              <td>Texto libre</td>
+              <td>Descripción clara del gasto (ej. <em>"Gasolina Camión Hino traslado montaje"</em> o <em>"Almuerzos Staff Técnico día 1"</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Cantidad</strong></td>
+              <td>Numérico</td>
+              <td>Número de unidades o servicios solicitados.</td>
+            </tr>
+            <tr>
+              <td><strong>Responsable</strong></td>
+              <td>Contacto / Empleado</td>
+              <td>Persona que recibe o ejecuta el recurso para efectos de liquidación.</td>
+            </tr>
+            <tr>
+              <td><strong>Monto ($)</strong></td>
+              <td>Moneda</td>
+              <td>Si la categoría tiene costo fijo predeterminado, se calcula solo (<code>standard_price × cantidad</code>). Si es variable (ej. Hotel), se digita el valor real.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:0.75rem; font-size:0.9rem; color:var(--text-secondary);"><em>La automatización de Odoo sincroniza instantáneamente la suma de todos los montos en el campo <code>total_amount_currency</code> del gasto padre.</em></p>
+    </div>
+
+    <!-- SECCIÓN 4: Personal del Evento -->
+    <h2>3. Registro de Personal del Evento (GAS-05)</h2>
+    <p>Para auditoría y control de seguridad en las locaciones, cada gasto de evento registra formalmente el equipo humano asignado:</p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">4</span>
+        <span class="step-title">Staff Eventual vs. Productores Fijos</span>
+      </div>
+      <ul>
+        <li><strong>Staff Eventual (<code>res.partner</code>):</strong> Técnicos auxiliares, operadores de carga, utileros o personal contratado por día de evento. Se seleccionan desde la base de <em>Contactos</em>.</li>
+        <li><strong>Productores Fijos (<code>hr.employee</code>):</strong> Personal interno en planilla de PRODUCCIONES PRIME (Directores de proyectos, productores ejecutivos, ingenieros de planta). Se seleccionan desde <em>Empleados</em>.</li>
+      </ul>
+      <div class="alert-box warning" style="margin-top:0.75rem; margin-bottom:0;">
+        <p style="font-size:0.85rem; margin:0;"><strong>Criterio de Auditoría:</strong> Todo gasto que incluya viáticos de alimentación o transporte debe tener listado al personal correspondiente en estas listas para justificar el número de raciones o pasajes liquidados.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 5: Flujo de Aprobaciones APR-01 -->
+    <h2>4. Mecanismo de Aprobación por Umbral (APR-01)</h2>
+    <p>Al guardar el gasto en Odoo, la automatización <strong>APR-01</strong> evalúa el monto total acumulado y genera de forma invisible la solicitud formal de aprobación:</p>
+
+    <div class="table-container">
+      <table class="table-custom">
+        <thead>
+          <tr>
+            <th>Tramo de Monto</th>
+            <th>Categoría APR-01</th>
+            <th>Aprobadores Obligatorios</th>
+            <th>Regla de Avance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Menor a $1,000.00</strong></td>
+            <td><code>APR-01 Gasto &lt; $1,000</code></td>
+            <td><strong>Ricardo Alexander Castillo</strong> <br>+ <strong>Adriana Calderón</strong></td>
+            <td>Requiere <strong>2 aprobaciones</strong> (ambos deben autorizar). Si falta uno, el gasto permanece bloqueado.</td>
+          </tr>
+          <tr>
+            <td><strong>Mayor o igual a $1,000.00</strong></td>
+            <td><code>APR-01 Gasto &gt;= $1,000</code></td>
+            <td><strong>Carlos Andrés López Granados</strong></td>
+            <td>Requiere <strong>1 aprobación</strong> directa de la Dirección General.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert-box danger" style="margin-top:1.25rem;">
+      <div class="alert-title">🔒 Candado Estricto de Seguridad en Odoo</div>
+      <p>Si un usuario intenta hacer clic en <em>«Aprobar»</em> o enviar el gasto a contabilidad sin haber obtenido la aprobación en APR-01, Odoo disparará una alerta bloqueante:</p>
+      <code style="display:block; background:#fff; padding:0.6rem; border-radius:6px; border:1px solid var(--border); color:#b91c1c; font-size:0.85rem; margin-top:0.5rem;">
+        "Acción Bloqueada: El gasto S00095 requiere aprobación previa en APR-01 antes de poder salir de Borrador."
+      </code>
+    </div>
+
+    <!-- SECCIÓN 6: Reporte PDF Oficial de Liquidación -->
+    <h2>5. Reporte PDF de Liquidación y Firmas Físicas (GAS-08)</h2>
+    <p>Una vez aprobado digitalmente en Odoo, el productor genera el comprobante físico oficial para entregar a Contabilidad y Caja:</p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">5</span>
+        <span class="step-title">Impresión del Comprobante de Liquidación</span>
+      </div>
+      <p>En el menú superior del gasto, haga clic en <strong>Imprimir &gt; Gastos (Plantilla PRIME)</strong>. El sistema genera el PDF formal que incluye:</p>
+      <ul>
+        <li><strong>Cabecera:</strong> Badge con estado oficial (<code>Borrador, Enviado, Aprobado, Pagado</code>), datos de la empresa y número de evento.</li>
+        <li><strong>Tabla de Liquidación:</strong> Lista numerada de comprobantes con Categoría, Concepto, Responsable, Cantidad y Subtotal.</li>
+        <li><strong>Recuadro de Desembolso:</strong> "TOTAL A LIQUIDAR" y aviso legal "Monto Autorizado para Transferencia".</li>
+        <li><strong>Tres Bloques de Firmas Físicas Obligatorias:</strong>
+          <div style="display:flex; justify-content:space-around; margin-top:1.25rem; text-align:center;">
+            <div style="width:28%; border-top:1px solid #333; padding-top:0.4rem; font-size:0.8rem; font-weight:700;">Elaborado por<br><span style="font-size:0.75rem; font-weight:400; color:var(--text-secondary);">(Productor de Campo)</span></div>
+            <div style="width:28%; border-top:1px solid #333; padding-top:0.4rem; font-size:0.8rem; font-weight:700;">Revisado por<br><span style="font-size:0.75rem; font-weight:400; color:var(--text-secondary);">(Operaciones / Bodega)</span></div>
+            <div style="width:28%; border-top:1px solid #333; padding-top:0.4rem; font-size:0.8rem; font-weight:700;">Autorizado por<br><span style="font-size:0.75rem; font-weight:400; color:var(--text-secondary);">(Dirección / Gerencia)</span></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SECCIÓN 7: Preguntas Frecuentes y Troubleshooting -->
+    <h2>6. Preguntas Frecuentes y Resolución de Problemas</h2>
+
+    <div class="faq-item">
+      <h4>¿Qué hago si no aparece el botón «Solicitar Gasto» en la cotización?</h4>
+      <p>El botón solo se activa cuando el presupuesto pasa al estado <strong>Pedido de venta</strong> (confirmado). Si la cotización sigue en <em>Presupuesto</em> o <em>Presupuesto enviado</em>, confirme la orden primero.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>¿Puedo agregar facturas o tickets después de haber creado el gasto?</h4>
+      <p>Sí. Puede adjuntar las fotos de los comprobantes fiscales o recibos directamente en el chatter derecho del gasto o usar el botón superior <strong>«Adjuntar recibo»</strong>.</p>
+    </div>
+
+    <div class="faq-item">
+      <h4>¿Qué diferencia hay entre Insumos de Mantenimiento y Ferretería de Evento?</h4>
+      <p><strong>Insumos de Mantenimiento (GAS-06):</strong> Es para repuestos de equipo técnico propio (focos de luces, conectores Speakon, cables, pintura de tarimas). <br><strong>Ferretería / Suministros de Evento:</strong> Es para compras consumibles del montaje específico del cliente (cinta gaffer, baterías, cinchos plásticos).</p>
+    </div>
+
+    <!-- Navegación entre manuales -->
+    <div style="display:flex; justify-content:space-between; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border);">
+      <a href="m-06-cotizacion-excel.html" class="back-link">← Anterior: M-06 Cotización Excel</a>
+      <a href="m-08-aprobaciones-apr01.html" class="back-link" style="color:var(--primary); font-weight:600;">Siguiente: M-08 Aprobaciones APR-01 →</a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer style="margin-top:3rem; padding:2rem 0; background:var(--bg-subtle); border-top:1px solid var(--border); text-align:center;">
+    <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">
+      © 2026 PRODUCCIONES PRIME, S.A. DE C.V. — Sistema de Gestión Operativa Odoo 19 Enterprise. Implementado por <a href="https://i-moves.com" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none;">iMoves Apps Factory</a>.
+    </p>
+  </footer>
+
+</body>
+</html>
