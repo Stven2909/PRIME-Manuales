@@ -42,6 +42,88 @@
 
   <!-- Main Content -->
   <main class="container">
+
+    <!-- Recorrido Completo del Flujo Operativo PRIME -->
+    <section class="workflow-section">
+      <div class="workflow-header">
+        <div>
+          <div class="workflow-title">
+            <span>🗺️</span>
+            <span>Recorrido Completo del Flujo de Trabajo en Odoo 19</span>
+          </div>
+          <p class="workflow-desc">
+            Cadena operativa integral de PRODUCCIONES PRIME: de la oportunidad en el CRM hasta la liquidación y tableros. Haz clic en los diagramas detallados para ver la arquitectura paso a paso.
+          </p>
+        </div>
+        <a href="flujos/flujo-completo.html" target="_blank" class="workflow-pill-link">
+          <span>Abrir Diagrama Interactivo Completo ↗</span>
+        </a>
+      </div>
+
+      <!-- Pipeline Visual -->
+      <div class="pipeline-track">
+        
+        <div class="pipeline-step">
+          <div class="step-badge-num">1</div>
+          <div class="step-name">CRM: Oportunidad</div>
+          <div class="step-summary">Captura de la intención, cliente, fecha probable y aforo esperado. Pasa a "En Desarrollo".</div>
+          <div class="step-role">Comercial / CK</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-badge-num">2</div>
+          <div class="step-name">Scouting Técnico</div>
+          <div class="step-summary">Levantamiento de necesidades técnicas en sitio (audio, luces, tarimas). Valida stock.</div>
+          <div class="step-role">Producción / PR</div>
+        </div>
+
+        <div class="pipeline-step core">
+          <div class="step-badge-num">3</div>
+          <div class="step-name">Pedido de Venta (Nodo Central)</div>
+          <div class="step-summary">Cotización de equipos y servicios. De aquí derivan el Excel, el Costo y los Descuentos.</div>
+          <div class="step-role">Productores / PR</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-badge-num">4</div>
+          <div class="step-name">Excel & Costos</div>
+          <div class="step-summary">1 clic para generar cotización en Google Sheets y solicitar gastos de personal/transporte.</div>
+          <div class="step-role">Automático 🤖 / AD</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-badge-num">5</div>
+          <div class="step-name">Aprobaciones</div>
+          <div class="step-summary">Decisión de descuentos en cotizaciones y aprobaciones de compras/gastos por umbral.</div>
+          <div class="step-role">Gerencia / GE</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-badge-num">6</div>
+          <div class="step-name">Ejecución & Bodega</div>
+          <div class="step-summary">Reserva en WH/Bodega PRIME, kits de accesorios, asignación de staff y montaje en sitio.</div>
+          <div class="step-role">Bodega / Operaciones</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-badge-num">7</div>
+          <div class="step-name">Facturación DTE & Cobro</div>
+          <div class="step-summary">Emisión oficial de DTE ante el Ministerio de Hacienda (01 / 03), cobro y rentabilidad.</div>
+          <div class="step-role">Administración / AD</div>
+        </div>
+
+      </div>
+
+      <!-- Subnavegación a Diagramas Especializados -->
+      <div class="workflow-subnav">
+        <span class="workflow-subnav-label">Diagramas por Fase:</span>
+        <a href="flujos/flujo-comercial.html" target="_blank" class="flow-btn">💼 Fase Comercial & Cotización ↗</a>
+        <a href="flujos/flujo-operacion.html" target="_blank" class="flow-btn">🚚 Fase Operación & Bodega ↗</a>
+        <a href="flujos/flujo-cierre.html" target="_blank" class="flow-btn">💰 Fase Cierre & Facturación ↗</a>
+        <a href="flujos/flujo-aprobaciones-apr-01.html" target="_blank" class="flow-btn">🛡️ Flujo Aprobaciones APR-01 ↗</a>
+      </div>
+    </section>
+
     <div class="section-header">
       <div class="section-title">
         <span>📚</span>

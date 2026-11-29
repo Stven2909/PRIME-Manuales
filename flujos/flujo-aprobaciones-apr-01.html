@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujo de aprobaciones APR-01</title>
+<style>
+  :root {
+    --page: #FAFAF7;
+    --surface-1: #F1EFE8;
+    --surface-2: #FFFFFF;
+    --border: rgba(0,0,0,.12);
+    --border-strong: rgba(0,0,0,.28);
+    --text-primary: #1F1F1D;
+    --text-secondary: #5F5E5A;
+    --bg-accent: #E6F1FB;  --text-accent: #0C447C;
+    --bg-warning: #FAEEDA; --text-warning: #633806;
+    --bg-danger: #FCEBEB;  --text-danger: #791F1F;
+    --bg-success: #EAF3DE; --text-success: #27500A;
+    --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #1A1A18;
+      --surface-1: #262624;
+      --surface-2: #1F1F1D;
+      --border: rgba(255,255,255,.14);
+      --border-strong: rgba(255,255,255,.3);
+      --text-primary: #ECE9E0;
+      --text-secondary: #B4B2A9;
+      --bg-accent: #0C447C;  --text-accent: #B5D4F4;
+      --bg-warning: #633806; --text-warning: #FAC775;
+      --bg-danger: #791F1F;  --text-danger: #F7C1C1;
+      --bg-success: #27500A; --text-success: #C0DD97;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--page); color: var(--text-primary); font-family: var(--font); }
+  body { padding: 32px 24px 48px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+
+  .apr-title { font-size: 26px; font-weight: 500; margin: 0 0 16px; letter-spacing: -0.01em; }
+
+  .board { position: relative; display: grid; grid-template-columns: 96px repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(170px, auto)); border: 0.5px solid var(--border-strong); border-radius: 12px; overflow: hidden; min-width: 900px; }
+  .scroller { overflow-x: auto; padding-top: 10px; }
+  .band { grid-column: 1 / -1; border-top: 0.5px solid var(--border); }
+  .band.b1 { border-top: 0; background: var(--surface-1); }
+  .band.b2 { background: transparent; }
+  .band.b3 { background: var(--surface-1); }
+  .lane { grid-column: 1; z-index: 2; display: flex; align-items: center; padding: 0 12px; font-size: 14px; font-weight: 500; line-height: 1.3; border-right: 0.5px solid var(--border-strong); }
+  .lane.l1 { background: var(--bg-accent); color: var(--text-accent); }
+  .lane.l2 { background: var(--surface-2); color: var(--text-primary); }
+  .lane.l3 { background: var(--bg-success); color: var(--text-success); }
+
+  .cell { z-index: 2; padding: 10px 8px; display: flex; align-items: center; }
+  .card { position: relative; width: 100%; background: var(--surface-2); border: 0.5px solid var(--border-strong); border-radius: 12px; padding: 12px 11px 11px; }
+  .badge { position: absolute; top: -9px; left: -7px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--text-primary); color: var(--surface-2); font-size: 12px; font-weight: 500; display: grid; place-items: center; }
+  .ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; margin-bottom: 8px; }
+  .ic svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ic.doc  { background: var(--bg-accent);  color: var(--text-accent); }
+  .ic.bell { background: var(--bg-warning); color: var(--text-warning); }
+  .ic.lock { background: var(--bg-danger);  color: var(--text-danger); }
+  .ic.ok   { background: var(--bg-success); color: var(--text-success); }
+  .ic.coin { background: var(--surface-1);  color: var(--text-secondary); }
+  .card h3 { font-size: 14px; font-weight: 500; line-height: 1.25; margin: 0 0 4px; }
+  .card p { font-size: 13px; line-height: 1.4; margin: 0; color: var(--text-secondary); }
+
+  svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+  svg.edges path.e { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; stroke-linejoin: round; }
+  svg.edges path.e.dash { stroke-dasharray: 5 4; }
+
+  .legend { margin-top: 16px; border: 0.5px solid var(--border-strong); border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+  .legend .hd { font-weight: 500; margin-bottom: 6px; }
+  .rule { display: flex; align-items: baseline; gap: 10px; margin: 5px 0; flex-wrap: wrap; }
+  .chip { display: inline-block; padding: 1px 11px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .chip.small { background: var(--bg-accent); color: var(--text-accent); }
+  .chip.big { background: var(--bg-warning); color: var(--text-warning); }
+  .note { margin-top: 10px; font-size: 13px; color: var(--text-secondary); display: flex; align-items: center; gap: 10px; }
+  .dashsample { display: inline-block; width: 28px; border-top: 1.6px dashed var(--text-secondary); }
+  .space { display: inline-block; width: 28px; }
+
+  @media print {
+    body { padding: 12px; }
+    .scroller { overflow: visible; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-doc" viewBox="0 0 24 24">
+      <path d="M14 3v4a1 1 0 0 0 1 1h4"/>
+      <path d="M17 21h-10a2 2 0 0 1-2-2v-14a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/>
+      <path d="M9 9h1"/><path d="M9 13h6"/><path d="M9 17h6"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/>
+      <path d="M9 17v1a3 3 0 0 0 6 0v-1"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <path d="M5 13a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-10a2 2 0 0 1-2-2v-6z"/>
+      <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0-2 0"/>
+      <path d="M8 11v-4a4 4 0 1 1 8 0v4"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10-10"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/>
+      <path d="M14.8 9a2 2 0 0 0-1.8-1h-2a2 2 0 1 0 0 4h2a2 2 0 1 1 0 4h-2a2 2 0 0 1-1.8-1"/>
+      <path d="M12 6v2"/><path d="M12 16v2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <h1 class="apr-title">Flujo de aprobaciones APR-01</h1>
+
+  <div class="scroller">
+    <div class="board" id="board" role="group" aria-label="Diagrama de tres franjas: Solicitante, Sistema y Aprobadores">
+      <div class="band b1" style="grid-row:1"></div>
+      <div class="band b2" style="grid-row:2"></div>
+      <div class="band b3" style="grid-row:3"></div>
+      <div class="lane l1" style="grid-row:1">Solicitante</div>
+      <div class="lane l2" style="grid-row:2">Sistema</div>
+      <div class="lane l3" style="grid-row:3">Aprobadores</div>
+
+      <div class="cell" style="grid-row:1;grid-column:2"><div class="card" id="n1"><span class="badge">1</span>
+        <div class="ic doc"><svg aria-hidden="true"><use href="#i-doc"/></svg></div>
+        <h3>Crea el gasto o compra</h3><p>Indica el monto.</p></div></div>
+
+      <div class="cell" style="grid-row:2;grid-column:3"><div class="card" id="n2"><span class="badge">2</span>
+        <div class="ic coin"><svg aria-hidden="true"><use href="#i-coin"/></svg></div>
+        <h3>Detecta el monto</h3><p>Elige quién aprueba.</p></div></div>
+
+      <div class="cell" style="grid-row:2;grid-column:4"><div class="card" id="n3"><span class="badge">3</span>
+        <div class="ic doc"><svg aria-hidden="true"><use href="#i-doc"/></svg></div>
+        <h3>Crea la solicitud</h3><p>Queda en estado «Enviada».</p></div></div>
+
+      <div class="cell" style="grid-row:1;grid-column:5"><div class="card" id="n4"><span class="badge">4</span>
+        <div class="ic lock"><svg aria-hidden="true"><use href="#i-lock"/></svg></div>
+        <h3>Ve su solicitud en «Mis solicitudes»</h3><p>El gasto queda bloqueado.</p></div></div>
+
+      <div class="cell" style="grid-row:3;grid-column:5"><div class="card" id="n56"><span class="badge">5 y 6</span>
+        <div class="ic bell"><svg aria-hidden="true"><use href="#i-bell"/></svg></div>
+        <h3>Reciben el aviso</h3><p>Los aprobadores la ven en «A revisar».</p></div></div>
+
+      <div class="cell" style="grid-row:3;grid-column:6"><div class="card" id="n7"><span class="badge">7</span>
+        <div class="ic ok"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h3>Cada uno pulsa «Aprobar»</h3><p>Deben aprobar los dos.</p></div></div>
+
+      <div class="cell" style="grid-row:2;grid-column:7"><div class="card" id="n8"><span class="badge">8</span>
+        <div class="ic ok"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h3>Pasa a «Aprobada»</h3><p>Solo cuando aprueban ambos.</p></div></div>
+
+      <div class="cell" style="grid-row:1;grid-column:7"><div class="card" id="n9"><span class="badge">9</span>
+        <div class="ic ok"><svg aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h3>Se desbloquea el gasto</h3><p>Puede continuar el proceso.</p></div></div>
+
+      <svg class="edges" id="edges" aria-hidden="true">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="hd">Regla del monto</div>
+    <div class="rule"><span class="chip small">Hasta $1.000</span><span>Aprueban Ricardo y Adriana. Deben aprobar los dos (mínimo 2).</span></div>
+    <div class="rule"><span class="chip big">Más de $1.000</span><span>Aprueba solo Carlos, con el mismo recorrido.</span></div>
+    <div class="note"><span class="dashsample"></span><span>Línea punteada: el gasto sigue bloqueado hasta que se aprueba.</span></div>
+    <div class="note"><span class="space"></span><span>Si el monto cambia al editar, el sistema elige de nuevo al aprobador.</span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var board = document.getElementById('board'), svg = document.getElementById('edges');
+  var edges = [
+    ['n1', 'n2', 'h'], ['n2', 'n3', 'h'], ['n3', 'n4', 'h'], ['n3', 'n56', 'h'],
+    ['n56', 'n7', 'h'], ['n7', 'n8', 'h'], ['n8', 'n9', 'v'], ['n4', 'n9', 'dash']
+  ];
+  function box(id) {
+    var b = board.getBoundingClientRect(), r = document.getElementById(id).getBoundingClientRect();
+    return { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top,
+             cx: (r.left + r.right) / 2 - b.left, cy: (r.top + r.bottom) / 2 - b.top };
+  }
+  function draw() {
+    Array.prototype.slice.call(svg.querySelectorAll('path.e')).forEach(function (p) { p.remove(); });
+    var bb = board.getBoundingClientRect();
+    svg.setAttribute('viewBox', '0 0 ' + bb.width + ' ' + bb.height);
+    edges.forEach(function (e) {
+      var a = box(e[0]), z = box(e[1]), d;
+      if (e[2] === 'v') { d = 'M' + a.cx + ' ' + a.t + ' V' + z.b; }
+      else if (Math.abs(a.cy - z.cy) < 1) { d = 'M' + a.r + ' ' + a.cy + ' H' + z.l; }
+      else { var mx = (a.r + z.l) / 2; d = 'M' + a.r + ' ' + a.cy + ' H' + mx + ' V' + z.cy + ' H' + z.l; }
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('class', 'e' + (e[2] === 'dash' ? ' dash' : ''));
+      p.setAttribute('d', d);
+      p.setAttribute('marker-end', 'url(#arrow)');
+      svg.appendChild(p);
+    });
+  }
+  draw();
+  window.addEventListener('resize', draw);
+  window.addEventListener('load', draw);
+  window.addEventListener('beforeprint', draw);
+  if (window.ResizeObserver) new ResizeObserver(draw).observe(board);
+})();
+</script>
+</body>
+</html>
