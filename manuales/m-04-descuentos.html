@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-04: Gestión y Aprobación de Descuentos en Cotizaciones | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html" class="logo-link">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link">← Volver al Portal</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <div class="article-meta">
+        <span class="card-tag tag-ventas">Ventas & Alquiler</span>
+        <span class="card-code">M-04</span>
+      </div>
+      <h1>Manual M-04: Gestión, Aplicación y Decisión de Descuentos en Cotizaciones</h1>
+      <p class="subtitle">Guía oficial para Productores y Gerencia sobre el funcionamiento de descuentos, propagación automática a líneas y botones de aprobación en Odoo 19.</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <!-- Resumen Ejecutivo -->
+    <div class="alert-box">
+      <div class="alert-title">🎯 Propósito y Resumen Ejecutivo</div>
+      <p>Establecer el procedimiento para que los Productores y la Gerencia Administrativa conozcan el funcionamiento exacto de los campos de descuento en Odoo 19, cómo se propagan los porcentajes a las líneas de producto y cómo operan los botones superiores <strong>«Aprobar descuento»</strong> y <strong>«Rechazar Descuento»</strong>.</p>
+    </div>
+
+    <!-- Alerta Crítica de Auditoría -->
+    <div class="alert-box danger">
+      <div class="alert-title">⚠️ Nota de Contexto Operativo (Auditoría Técnica)</div>
+      <p>El sistema cuenta con botones para registrar formalmente la decisión (<em>Aprobado</em> o <em>Rechazado</em>), <strong>pero la aplicación matemática del porcentaje en las líneas ocurre de forma automática e inmediata</strong> en cuanto se digita el valor en cabecera, sin esperar la decisión de Gerencia.</p>
+      <p style="margin-top:0.5rem; font-weight:600;">Por tanto, se requiere disciplina operativa del equipo para NO confirmar presupuestos mientras el estado permanezca en Pendiente o Rechazado.</p>
+    </div>
+
+    <h2>1. Campos de Descuento en la Cabecera de la Cotización</h2>
+    <p>Al abrir o crear una cotización en <strong>Ventas &gt; Pedidos &gt; Presupuestos</strong> (o en el módulo de <strong>Alquiler</strong>), en la sección superior del formulario se ubican tres campos clave:</p>
+
+    <div class="step-card" style="padding: 1.25rem;">
+      <ul style="margin-bottom:0; padding-left:1.25rem;">
+        <li>
+          <strong>Tipo de Descuento:</strong> Selector con tres opciones operativas:
+          <ul style="margin-top:0.35rem; margin-bottom:0.5rem;">
+            <li><code>Sin Descuento</code> (Valor inicial por defecto de toda cotización).</li>
+            <li><code>Descuento Estándar</code> (Negociaciones habituales de volumen o margen controlado).</li>
+            <li><code>Descuento Especial</code> (Alianzas estratégicas, convenios corporativos o patrocinios).</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Valor de Descuento:</strong> Campo numérico expresado como porcentaje global (por ejemplo: <code>5.00%</code>, <code>10.00%</code>). Por defecto inicia en <code>0.00%</code>.
+        </li>
+        <li>
+          <strong>Estado de Aprobación:</strong> Muestra el estado comercial del descuento:
+          <span class="tech-chip">Pendiente</span>,
+          <span class="tech-chip" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0;">Aprobado</span> o
+          <span class="tech-chip" style="background:#fef2f2; color:#b91c1c; border-color:#fecaca;">Rechazado</span>.
+        </li>
+      </ul>
+    </div>
+
+    <h2>2. Procedimiento Paso a Paso</h2>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <span class="step-title">Apertura y Carga de la Cotización</span>
+      </div>
+      <p>Ingresa a <strong>Ventas &gt; Pedidos &gt; Presupuestos</strong> o al módulo de <strong>Alquiler</strong>.</p>
+      <p>Abre el presupuesto en borrador o haz clic en <strong>Nuevo</strong>. Agrega todos los equipos, sonido, iluminación y servicios requeridos en la pestaña <em>Líneas del pedido</em> con sus precios normales de lista.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <span class="step-title">Selección del Tipo y Registro del Porcentaje</span>
+      </div>
+      <p>En la cabecera del documento, selecciona el <strong>Tipo de Descuento</strong> (<em>Descuento Estándar</em> o <em>Descuento Especial</em>).</p>
+      <p>Digita el porcentaje en <strong>Valor de Descuento</strong> (ejemplo: <code>10.00</code> para un diez por ciento). El estado se mantendrá visible como <strong>Pendiente</strong>.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <span class="step-title">Aplicación Automática a las Líneas (Efecto Cascada)</span>
+      </div>
+      <p><strong>Comportamiento Automático de Odoo:</strong> En el instante en que se modifica el valor global, una automatización escribe ese porcentaje directamente en la columna <strong>Desc. %</strong> de cada línea de producto (exceptuando subtítulos de sección y notas).</p>
+      
+      <div class="alert-box info" style="margin-top:1rem; margin-bottom:0;">
+        <div class="alert-title">💡 Descuento Manual Específico por Línea</div>
+        <p>El productor también puede asignar porcentajes individuales directamente en la columna <strong>Desc. %</strong> de una línea en particular si solo se desea bonificar un ítem puntual (por ejemplo, otorgar 15% en micrófonos manteniendo el resto a tarifa estándar).</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">4</span>
+        <span class="step-title">Toma de Decisión: Botones de Cabecera</span>
+      </div>
+      <p>En la parte superior izquierda de la cotización, la Gerencia Administrativa dispone de dos botones de acción:</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; margin-top:1rem;">
+        <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:1.25rem;">
+          <h4 style="color:#166534; font-size:1.05rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
+            <span>🟢</span> Botón «Aprobar descuento»
+          </h4>
+          <p style="font-size:0.925rem; color:#14532d; margin-bottom:0.5rem;">El estado del descuento cambia a <strong>Aprobado</strong>.</p>
+          <p style="font-size:0.925rem; color:#14532d; margin-bottom:0.5rem;">Odoo registra automáticamente:</p>
+          <ul style="font-size:0.875rem; color:#14532d; margin-bottom:0; padding-left:1.2rem;">
+            <li><strong>Aprobado por:</strong> Nombre del usuario que presionó el botón.</li>
+            <li><strong>Fecha de aprobación:</strong> Fecha y hora exacta.</li>
+          </ul>
+          <p style="font-size:0.875rem; color:#166534; margin-top:0.5rem; font-weight:600;">El presupuesto queda formalmente validado para su envío y confirmación.</p>
+        </div>
+
+        <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:8px; padding:1.25rem;">
+          <h4 style="color:#991b1b; font-size:1.05rem; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
+            <span>🔴</span> Botón «Rechazar Descuento»
+          </h4>
+          <p style="font-size:0.925rem; color:#7f1d1d; margin-bottom:0.5rem;">El estado del descuento cambia a <strong>Rechazado</strong>.</p>
+          <p style="font-size:0.925rem; color:#7f1d1d; margin-bottom:0.5rem;">Registra al usuario y la fecha en los mismos campos de auditoría.</p>
+          <div style="background:#fee2e2; padding:0.6rem; border-radius:6px; margin-top:0.5rem;">
+            <p style="font-size:0.825rem; color:#991b1b; font-weight:600; margin-bottom:0;">
+              ⚠️ Acción Manual Obligatoria del Productor:<br>
+              El rechazo NO borra automáticamente los porcentajes de las líneas. El productor debe cambiar a "Sin Descuento" y ajustar el Valor de Descuento a 0.00.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h2>3. Auditoría de Seguridad, Roles y Trazabilidad</h2>
+    <div class="step-card" style="padding:1.25rem;">
+      <ul style="margin-bottom:0; padding-left:1.25rem;">
+        <li style="margin-bottom:0.75rem;">
+          <strong>Usuarios con Acceso a los Botones:</strong> Los botones están visibles para usuarios con permisos comerciales (incluyendo el grupo <em>Administrador de Ventas</em>, donde participan la Gerencia y Productores clave).
+        </li>
+        <li style="margin-bottom:0.75rem;">
+          <strong>Trazabilidad de la Decisión:</strong> Los campos <em>Aprobado por</em> y <em>Fecha de aprobación</em> guardan únicamente la <strong>última decisión realizada</strong>.
+        </li>
+        <li style="margin-bottom:0;">
+          <strong>Diferencia con el Flujo APR-01:</strong> Las categorías de aprobación formal <code>APR-01</code> con bloqueos de sistema por umbrales ($1,000) aplican exclusivamente a <strong>Compras y Gastos</strong>. En Ventas, el control de descuentos opera mediante los campos y botones descritos en esta guía.
+        </li>
+      </ul>
+    </div>
+
+    <h2>4. Recomendaciones y Buenas Prácticas Operativas</h2>
+
+    <div class="alert-box">
+      <div class="alert-title">📌 1. Protocolo Estricto de Confirmación</div>
+      <p>Ningún productor debe confirmar una cotización (hacer clic en <em>Confirmar</em>) ni emitir contrato si el estado del descuento permanece en <strong>Pendiente</strong> o <strong>Rechazado</strong>.</p>
+    </div>
+
+    <div class="alert-box info">
+      <div class="alert-title">💬 2. Justificación Obligatoria en el Chatter</div>
+      <p>Cuando un productor ingrese un descuento mayor al <code>0.00%</code>, debe escribir un mensaje breve en el <strong>Chatter</strong> inferior (por ejemplo: <em>"Se solicita 10% de descuento autorizado por volumen de 3 días consecutivos para el cliente"</em>).</p>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-title">🔄 3. Revalidación tras Modificaciones Posteriores</div>
+      <p>Si una cotización con descuento ya fue aprobada y posteriormente se agregan nuevos equipos o se altera el porcentaje, se debe notificar inmediatamente a Gerencia para volver a presionar <em>Aprobar descuento</em> y actualizar la fecha de aprobación.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Implementado y gestionado por</span>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">iMoves Apps Factory</a>
+        <span>para</span>
+        <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
+      </div>
+      <div class="footer-sub">
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.0
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
