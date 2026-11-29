@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M-06: Generación de Cotización Excel y Sincronización Google Sheets | PRODUCCIONES PRIME</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="icon" type="image/png" href="../assets/images/logo-prime.png">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <div class="logos-container">
+        <a href="../index.html" class="logo-link">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+        </a>
+        <div class="logo-divider"></div>
+        <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
+          <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
+        </a>
+      </div>
+      <a href="../index.html" class="back-link">← Volver al Portal</a>
+    </div>
+  </header>
+
+  <!-- Article Header -->
+  <div class="article-header">
+    <div class="article-container">
+      <div class="article-meta">
+        <span class="card-tag tag-ventas">Ventas & Producción</span>
+        <span class="card-code">M-06</span>
+      </div>
+      <h1>Manual M-06: Generación de Cotización Excel y Sincronización Google Sheets</h1>
+      <p class="subtitle">Automatización entre Odoo 19 y Google Apps Script para la creación dinámica del presupuesto oficial en hojas EVENTO, LISTA DE EQUIPO y COSTOS.</p>
+    </div>
+  </div>
+
+  <!-- Article Body -->
+  <main class="article-container article-content">
+
+    <!-- SECCIÓN 1: Propósito y Resumen Ejecutivo -->
+    <div class="alert-box">
+      <div class="alert-title">🎯 Propósito y Resumen Ejecutivo</div>
+      <p>Explicar a los productores y directores cómo transformar un presupuesto de Odoo en una cotización profesional de Google Sheets con un solo clic, sin transcripciones manuales ni errores de fórmulas.</p>
+    </div>
+
+    <!-- Resumen en 3 pasos rápidos -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:2rem;">
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">1</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Preparar el pedido</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Ingresar equipos, bloques de servicio, condición de pago y descuentos en Odoo.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">2</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Presionar «Generar Excel»</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">El sistema envía los datos vía Webhook y prepara el libro en Google Drive.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">3</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Clic en «Ver cotización Excel»</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">El botón cambia automáticamente a color azul y abre el archivo con las 3 pestañas estructuradas.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 2: Estructura del libro Excel generado -->
+    <h2>Estructura del Libro Excel Generado (3 Pestañas)</h2>
+    <p>Contenido y propósito de cada hoja del Google Sheet creado:</p>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span style="font-size:1.4rem;">📄</span>
+        <span class="step-title">Pestaña «EVENTO» (Cara al Cliente)</span>
+      </div>
+      <ul>
+        <li>Estilo corporativo basado en la plantilla oficial <code>TPL_COSTOS_PIRO</code>.</li>
+        <li>Agrupación visual por Bloques de Servicio (Audio, Iluminación, Tarimas, Video).</li>
+        <li>Oculta precios unitarios desglosados y costos internos; muestra el Total por bloque y el Total General del Evento.</li>
+        <li><strong>Bloque final de Crédito:</strong> Condición de Pago (Pago inmediato, Crédito 15/21/30/45 días) y Fecha de Vencimiento calculada automáticamente.</li>
+      </ul>
+      <div class="alert-box info" style="margin-top:0.75rem; margin-bottom:0;">
+        <p style="font-size:0.85rem; margin:0;">Ejemplo en cotización S00096: Se resaltan el Total General y el bloque de Crédito con su Condición de Pago y Fecha de Vencimiento.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span style="font-size:1.4rem;">🚚</span>
+        <span class="step-title">Pestaña «LISTA DE EQUIPO» (Logística y Bodega)</span>
+      </div>
+      <ul>
+        <li>Desglose consolidado de equipos físicos con cantidades exactas.</li>
+        <li>Clasificación por proveedor / bodega para coordinar el despacho.</li>
+      </ul>
+      <div class="alert-box info" style="margin-top:0.75rem; margin-bottom:0;">
+        <p style="font-size:0.85rem; margin:0;">Ejemplo: equipos agrupados por categoría, con su proveedor asignado en columna para logística.</p>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span style="font-size:1.4rem;">🔒</span>
+        <span class="step-title">Pestaña «COSTOS» (Uso Interno y Gerencial · CONFIDENCIAL)</span>
+      </div>
+      <ul>
+        <li>Análisis de rentabilidad: margen de utilidad por ítem, costos de compra y subarriendo.</li>
+        <li>Tabla editable para asignar el staff de Personal, Técnicos y Transporte del evento.</li>
+      </ul>
+      <div class="alert-box danger" style="margin-top:0.75rem; margin-bottom:0;">
+        <div class="alert-title">⚠️ Uso Estrictamente Interno</div>
+        <p style="font-size:0.85rem; margin:0;">Contiene el cuadro de proveedores con costos reales y ganancia, además de los costos de staff. No debe compartirse con el cliente.</p>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 3: Procedimiento paso a paso -->
+    <h2>Procedimiento Paso a Paso en Odoo 19</h2>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <span class="step-title">Paso 1: Configurar el Presupuesto en Ventas / Alquiler</span>
+      </div>
+      <ul>
+        <li>En <strong>Ventas &gt; Presupuestos</strong>, armar las líneas del evento.</li>
+        <li><strong>Importante:</strong> usar <em>"Agregar sección"</em> para titular los bloques (ejemplo: "AUDIO PRINCIPAL", "ILUMINACIÓN PERIMETRAL").</li>
+        <li>Definir la <strong>Condición de Pago</strong> en la pestaña "Otra información" (ejemplo: Crédito 30 días) para que el Excel calcule la fecha de vencimiento fiscal.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <span class="step-title">Paso 2: Generar la Hoja de Cálculo (1-Clic)</span>
+      </div>
+      <p>En la cabecera del presupuesto, presionar el botón <strong>«Generar Excel»</strong>.</p>
+      <p><strong>Comportamiento de Odoo:</strong></p>
+      <ul>
+        <li>El estado de la URL pasa a <code>PENDING</code> (Pendiente).</li>
+        <li>Se dispara un webhook seguro hacia Google Apps Script.</li>
+        <li>Odoo muestra el estado de carga (<em>"Generando..."</em>).</li>
+        <li>Apps Script clona la plantilla maestra, inyecta las líneas de Odoo y guarda el archivo en la carpeta Drive <em>"PRIME / Cotizaciones"</em>.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <span class="step-title">Paso 3: Visualización y Acceso al Documento</span>
+      </div>
+      <p>En 5 a 15 segundos, Odoo finaliza la sincronización:</p>
+      <ul>
+        <li>El botón «Generar Excel» se oculta.</li>
+        <li>Aparece el botón <strong>«Ver cotización Excel»</strong>.</li>
+      </ul>
+      <p>Al hacer clic en <strong>«Ver cotización Excel»</strong>, se abre el Google Sheet listo para imprimir en PDF o enviar al cliente.</p>
+    </div>
+
+    <!-- SECCIÓN 4: FAQ y Resolución de Dudas -->
+    <h2>Mecanismos de Actualización y Resolución de Dudas (FAQ)</h2>
+
+    <div class="step-card">
+      <h4 style="color:var(--text-main); margin-bottom:0.5rem;">¿Qué pasa si modifico precios o agrego líneas en Odoo después de generar el Excel?</h4>
+      <ul>
+        <li>Dentro del mismo Google Sheet existe un menú superior llamado <strong>«PRIME»</strong> con la opción <strong>«Actualizar presupuesto por N°...»</strong> para refrescar los datos sin perder el formato.</li>
+        <li>Además, un Worker automatizado corre cada 1 hora revisando cotizaciones modificadas para sincronizar las diferencias.</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <h4 style="color:var(--text-main); margin-bottom:0.5rem;">¿Quién tiene acceso al archivo de Drive?</h4>
+      <p style="font-size:0.95rem; color:var(--text-secondary);">El documento se comparte en modo Editor únicamente con los correos corporativos del equipo de productores y gerencia, sin enviar notificaciones de correo para evitar saturar la bandeja de entrada.</p>
+    </div>
+
+    <div class="step-card">
+      <h4 style="color:var(--text-main); margin-bottom:0.5rem;">¿Por qué el botón sigue diciendo "PENDING" o "Generando..."?</h4>
+      <p style="font-size:0.95rem; color:var(--text-secondary);">Si la conexión tarda más de lo normal, no presiones el botón repetidamente; espera unos segundos o recarga la página en Odoo (F5) para que aparezca el botón azul "Ver cotización Excel".</p>
+    </div>
+
+    <!-- SECCIÓN 5: Buenas Prácticas -->
+    <h2>Buenas Prácticas Operativas</h2>
+
+    <div class="alert-box">
+      <div class="alert-title">📌 1. Revisar los Totales</div>
+      <p>Revisar siempre los totales del pedido antes de generar el Excel.</p>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-title">📑 2. Respetar las Secciones de Odoo</div>
+      <p>Respetar las secciones de Odoo para que los bloques del Excel salgan ordenados estéticamente.</p>
+    </div>
+
+    <div class="alert-box danger">
+      <div class="alert-title">🚫 CONFIDENCIAL: PESTAÑA COSTOS</div>
+      <p style="font-weight:600;">La pestaña COSTOS es confidencial y no debe enviarse al cliente final. Entregar únicamente la hoja EVENTO en PDF.</p>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Implementado y gestionado por</span>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">iMoves Apps Factory</a>
+        <span>para</span>
+        <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
+      </div>
+      <div class="footer-sub">
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 1.0 Oficial
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

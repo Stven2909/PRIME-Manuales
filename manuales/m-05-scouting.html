@@ -32,41 +32,57 @@
         <span class="card-tag tag-inv">Operaciones & Preventa</span>
         <span class="card-code">M-05</span>
       </div>
-      <h1>Manual M-05: Levantamiento Técnico de Scouting y Alerta de Stock</h1>
-      <p class="subtitle">Procedimiento operativo en Odoo Información (Knowledge) para crear fichas de evento, auditar equipos disponibles y generar la Ficha Técnica de Scouting en PDF.</p>
+      <h1>Manual M-05: Levantamiento Técnico de Scouting y Control de Stock</h1>
+      <p class="subtitle">Guía operativa en Odoo Información (Knowledge) para la creación de fichas de evento, selección de equipos propios y emisión de la Ficha Técnica PDF.</p>
     </div>
   </div>
 
   <!-- Article Body -->
   <main class="article-container article-content">
 
-    <!-- Propósito -->
+    <!-- SECCIÓN 1: Propósito y Regla de Oro -->
     <div class="alert-box">
-      <div class="alert-title">🎯 Propósito y Regla de Oro Institucional</div>
-      <p>Establecer el protocolo oficial para que los Productores y Directores Técnicos levanten las especificaciones reales de un evento (lugar, fechas de montaje, aforo, requerimientos de audio, luces y tarimas) y conozcan el comportamiento exacto de la alerta de inventario antes de formalizar la cotización.</p>
-      <p style="margin-top:0.5rem; font-weight:700;">Regla PRIME: "Sin Scouting técnico validado, no se crea el Pedido de Venta en el CRM ni se confirman fechas de eventos."</p>
+      <div class="alert-title">🎯 Propósito y Regla de Oro de Producción</div>
+      <p>Proporcionar a los productores el procedimiento estándar para registrar las condiciones técnicas del evento (aforo, lugar, fechas de montaje/evento) y seleccionar los equipos requeridos conociendo las existencias disponibles en tiempo real.</p>
+      <div style="margin-top:0.75rem; padding:0.65rem 1rem; background:#fffbeb; border-left:3px solid var(--prime-yellow-dark); border-radius:4px;">
+        <strong style="color:#92400e;">REGLA DE ORO INSTITUCIONAL:</strong><br>
+        <span style="color:#78350f; font-weight:600;">«Sin Scouting técnico validado, no se crea el Pedido de Venta en el CRM ni se confirman fechas de eventos.»</span>
+      </div>
     </div>
 
-    <!-- Alerta Técnica de Auditoría -->
-    <div class="alert-box info">
-      <div class="alert-title">🔍 Comportamiento Comprobado en Odoo 19 (Auditoría Técnica)</div>
-      <p>• <strong>Instantánea de Stock:</strong> Al registrar un equipo, el sistema toma una foto temporal del inventario en <em>«Verificado el»</em> y <em>«Disponible»</em>.</p>
-      <p style="margin-top:0.35rem;">• <strong>Alerta Temprana (No Bloqueante):</strong> Si la cantidad solicitada supera las unidades disponibles, el sistema publica automáticamente una nota en el Chatter: <em>«Scouting temprano, solo aviso»</em>. <strong>No impide guardar la línea ni reserva stock físico automáticamente</strong>, por lo que el productor debe coordinar directamente con Bodega.</p>
-      <p style="margin-top:0.35rem;">• <strong>Ficha PDF:</strong> La acción oficial genera un reporte formal de 1 página que se <strong>descarga directo en el navegador</strong> (no queda guardado como archivo adjunto dentro del artículo).</p>
+    <!-- Resumen en 3 pasos rápidos -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; margin-bottom:2rem;">
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">1</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Crear la ficha</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Un clic en «Nuevo artículo PRIME (plantilla)».</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">2</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Llenar propiedades y equipos</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Completar datos en el panel lateral y agregar líneas en la tabla inferior.</p>
+      </div>
+      <div style="background:var(--bg-subtle); border:1px solid var(--border); border-radius:10px; padding:1.15rem;">
+        <span class="step-num" style="width:24px; height:24px; font-size:0.8rem; margin-bottom:0.5rem;">3</span>
+        <h4 style="font-size:0.95rem; font-weight:700; color:var(--text-main); margin-bottom:0.35rem;">Revisar alertas y emitir PDF</h4>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">Validar avisos en el Chatter y generar la Ficha de Scouting en PDF desde Artículos.</p>
+      </div>
     </div>
 
-    <h2>1. Procedimiento Operativo Paso a Paso</h2>
+    <h2>Procedimiento Paso a Paso en Odoo 19</h2>
 
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">1</span>
-        <span class="step-title">Creación en 1-Clic desde la Plantilla Oficial</span>
+        <span class="step-title">Paso 1: Creación en 1-Clic desde la Plantilla Oficial</span>
       </div>
-      <p>Ingresa al módulo de <strong>Información</strong> (Knowledge) desde el menú principal de Odoo.</p>
-      <p>En la barra superior, haz clic en el botón institucional: <strong>«Nuevo artículo PRIME (plantilla)»</strong>.</p>
-      <p><strong>Comportamiento del sistema:</strong> Odoo crea automáticamente el documento bajo el espacio de trabajo <em>Scouting</em>, cargando el encabezado y la estructura predeterminada con el título inicial <code>SCOUTING | Nuevo</code>.</p>
-      <p><strong>Acción obligatoria del Productor:</strong> Renombra de inmediato el título siguiendo la nomenclatura oficial de PRIME:</p>
-      <div style="background:var(--bg-subtle); padding:0.6rem 1rem; border-radius:6px; font-family:monospace; font-weight:600; margin-top:0.5rem;">
+      <ul>
+        <li>Ingresar al módulo <strong>Información</strong> (Knowledge).</li>
+        <li>Presionar el botón superior <strong>«Nuevo artículo PRIME (plantilla)»</strong>.</li>
+        <li><strong>Comportamiento de Odoo:</strong> Crea automáticamente el artículo dentro del espacio de trabajo <em>"Scouting"</em>, copiando el cuerpo y la estructura predeterminada, con el título editable <code>SCOUTING | Nuevo</code>.</li>
+        <li>Renombrar inmediatamente el título con el estándar de nomenclatura obligatorio:</li>
+      </ul>
+      <div style="background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid var(--imoves-blue); padding:0.75rem 1rem; border-radius:6px; font-family:monospace; font-weight:700; color:#1e3a8a; margin-top:0.75rem;">
         SCOUTING | [Nombre del Cliente] | [Nombre de la Producción] | [Fecha del Evento]
       </div>
     </div>
@@ -74,103 +90,130 @@
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">2</span>
-        <span class="step-title">Completar Datos del Evento (Panel Lateral de Propiedades)</span>
+        <span class="step-title">Paso 2: Completar Datos del Evento (Panel Lateral de Propiedades)</span>
       </div>
-      <p>En el lateral derecho de la pantalla se despliega el panel de propiedades. Rellena los campos logísticos correspondientes:</p>
+      <p>En el lateral derecho de la pantalla, completar los campos obligatorios:</p>
       <ul>
-        <li><strong>Cliente:</strong> Selecciona el contacto de la empresa o cliente institucional.</li>
-        <li><strong>Ejecutivo y Productor:</strong> Asigna los responsables comerciales y técnicos a cargo.</li>
-        <li><strong>Lugar y Salón:</strong> Nombre del hotel, centro de convenciones o recinto privado.</li>
-        <li><strong>Fecha de Montaje, Fecha del Evento y Aforo:</strong> Rango de fechas indispensables para la logística y cantidad de asistentes proyectados.</li>
-        <li><strong>Propiedades de Equipamiento:</strong> Especifica los requerimientos en <em>Audio, Iluminación, Estructura / Tarimas, Generadores, Pantallas, Alquileres y Extras</em>.</li>
+        <li><strong>Generales:</strong> Cliente, Ejecutivo, Productor, Lugar, Salón, Fecha de Montaje, Fecha del Evento y Aforo.</li>
+        <li><strong>Equipamiento Técnico:</strong> Audio, Iluminación, Estructura / Tarimas, Generadores, Pantallas, Alquileres, Extras y Adjuntos.</li>
       </ul>
     </div>
 
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">3</span>
-        <span class="step-title">Añadir Equipos a la Tabla (Equipos y Logística)</span>
+        <span class="step-title">Paso 3: Añadir Equipos en la Tabla Inferior (Equipos y Logística)</span>
       </div>
-      <p>En la sección inferior del artículo, ubica la tabla de productos técnicos y haz clic en <strong>«Añadir una línea»</strong>:</p>
+      <p>Desplazarse a la parte inferior del documento y hacer clic en <strong>«Añadir una línea»</strong>:</p>
       <ul>
-        <li><strong>Producto:</strong> Permite seleccionar cualquier equipo del catálogo activo bajo la categoría raíz <code>PROPIOS</code>.</li>
-        <li><strong>Cantidad:</strong> Digita las unidades físicas requeridas para el montaje.</li>
-        <li><strong>Ubicación:</strong> Aparece por defecto <code>WH/Bodega PRIME</code> (confirma que corresponda a la sede del evento).</li>
-        <li><strong>Disponible y Verificado el:</strong> Muestra la cantidad en existencia y estampa la fecha/hora en que se realizó la verificación.</li>
+        <li><strong>Producto:</strong> Selector habilitado para todos los productos activos de la categoría raíz <code>PROPIOS (ID 9)</code>.</li>
+        <li><strong>Cantidad:</strong> Unidades físicas necesarias para el montaje.</li>
+        <li><strong>Ubicación:</strong> Muestra por defecto <code>WH/Bodega PRIME</code> (verificar que corresponda a la sede requerida).</li>
+        <li><strong>Disponible y Verificado el:</strong> Registra la instantánea del stock existente y la marca de tiempo exacta.</li>
       </ul>
     </div>
 
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">4</span>
-        <span class="step-title">Revisión de Alertas en el Chatter</span>
+        <span class="step-title">Paso 4: Revisión de Alertas en el Chatter (Comportamiento Comprobado)</span>
       </div>
-      <p>Guarda la línea y abre el <strong>Chatter</strong> (icono de mensajes arriba a la derecha):</p>
-      <p>Si la cantidad solicitada es mayor al stock disponible, se generará una nota técnica con el producto, ubicación y cantidades. Al ser una alerta informativa:</p>
-      <ul>
-        <li>Si falta material propio, clasifica el requerimiento bajo <strong>Alquileres</strong> para subarrendar a terceros (Kukulcán, Tebas, etc.).</li>
-        <li>Coordina con Bodega si existen unidades retornando de otro evento antes de la fecha de montaje.</li>
-      </ul>
+      <p>Al guardar o editar una línea donde la cantidad solicitada supera las unidades disponibles, el sistema publica automáticamente una nota en el Chatter: <em>"Scouting temprano, solo aviso"</em>.</p>
+      <div class="alert-box danger" style="margin-top:0.75rem; margin-bottom:0;">
+        <div class="alert-title">⚠️ Advertencia Crítica para el Productor</div>
+        <ul style="margin:0; padding-left:1.25rem;">
+          <li>El aviso es una alerta informativa temprana.</li>
+          <li><strong>NO impide guardar la línea ni reserva stock físico automáticamente.</strong></li>
+          <li>Si faltan equipos propios, el productor debe coordinar con Bodega o clasificar el equipo bajo la categoría <strong>"Alquileres"</strong> para subarrendarlo a proveedores externos (Kukulcán, Tebas).</li>
+        </ul>
+      </div>
     </div>
 
     <div class="step-card">
       <div class="step-header">
         <span class="step-num">5</span>
-        <span class="step-title">Generación e Impresión de la Ficha PDF</span>
+        <span class="step-title">Paso 5: Generación e Impresión de la Ficha Técnica PDF</span>
       </div>
-      <p>Para emitir la ficha técnica oficial que se entrega a los jefes de montaje:</p>
-      <ol>
-        <li>Ejecuta la acción del reporte <strong>«Generar Ficha de Scouting»</strong> (reporte QWeb oficial <code>gen_key.ficha_scouting_document</code>).</li>
-        <li>El navegador descargará automáticamente el documento PDF de 1 página con el logo institucional de PRIME, datos generales del evento y el listado de componentes.</li>
-        <li><em>Recuerda guardar una copia local o imprimirlo de inmediato, ya que no se adjunta automáticamente al artículo.</em></li>
+      <p>Una vez terminado y guardado el Scouting, si se requiere el PDF:</p>
+      <ol style="padding-left:1.5rem; margin-bottom:0.75rem;">
+        <li>Ir a <strong>«Artículos»</strong> en el menú superior del módulo Información.</li>
+        <li>Buscar su artículo y seleccionarlo marcando la <strong>casilla</strong> de su fila.</li>
+        <li>Presionar el botón <strong>«🖨️ Imprimir»</strong> en la barra superior y elegir <strong>«Ficha de Scouting»</strong> (reporte QWeb <code>gen_key.ficha_scouting_document</code>).</li>
       </ol>
+      <p><strong>Salida del sistema:</strong> Descarga directamente en el navegador un PDF formal de 1 página con el logo institucional de PRIME, datos generales del evento y listado de equipos.</p>
+      <div class="alert-box info" style="margin-top:0.75rem; margin-bottom:0;">
+        <div class="alert-title">ℹ️ Nota de Auditoría</div>
+        <p>El archivo no queda guardado como adjunto dentro del artículo; debe descargarse nuevamente si se requiere compartir.</p>
+      </div>
     </div>
 
-    <h2>2. Matriz de Control Técnico y Comportamiento Real</h2>
-    <div class="step-card" style="padding: 1.25rem;">
+    <h2>Tabla de Control Técnico y Hallazgos de Auditoría</h2>
+    <div class="step-card" style="padding:1.25rem;">
       <table style="width:100%; border-collapse:collapse; font-size:0.9rem;">
         <thead>
           <tr style="border-bottom:2px solid var(--border); text-align:left;">
-            <th style="padding:0.5rem;">Control</th>
-            <th style="padding:0.5rem;">Comportamiento en Odoo</th>
-            <th style="padding:0.5rem;">Implicación para el Productor</th>
+            <th style="padding:0.6rem 0.5rem;">Elemento</th>
+            <th style="padding:0.6rem 0.5rem;">Comportamiento en Odoo 19</th>
+            <th style="padding:0.6rem 0.5rem;">Implicación Operativa</th>
           </tr>
         </thead>
         <tbody>
           <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.6rem 0.5rem; font-weight:700;">Catálogo de Productos</td>
-            <td style="padding:0.6rem 0.5rem;">Filtra productos activos de categoría <code>PROPIOS</code>.</td>
-            <td style="padding:0.6rem 0.5rem;">Se puede seleccionar cualquier ítem propio de PRIME.</td>
+            <td style="padding:0.65rem 0.5rem; font-weight:700;">Selector de Producto</td>
+            <td style="padding:0.65rem 0.5rem;">Dominio activo bajo la categoría raíz <code>PROPIOS</code>.</td>
+            <td style="padding:0.65rem 0.5rem;">Se pueden elegir productos de cualquier subcategoría propia (Audio, Luces, Estructuras).</td>
           </tr>
           <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.6rem 0.5rem; font-weight:700;">Alerta de Cantidad</td>
-            <td style="padding:0.6rem 0.5rem;">Publica aviso en Chatter si <code>solicitado &gt; disponible</code>.</td>
-            <td style="padding:0.6rem 0.5rem;">No bloquea la ficha; requiere validación con bodega.</td>
+            <td style="padding:0.65rem 0.5rem; font-weight:700;">Stock Disponible</td>
+            <td style="padding:0.65rem 0.5rem;">Compara contra el stock global de la ficha.</td>
+            <td style="padding:0.65rem 0.5rem;">Refleja existencias globales; verificar siempre que estén en <code>WH/Bodega PRIME</code>.</td>
           </tr>
           <tr style="border-bottom:1px solid var(--border-subtle);">
-            <td style="padding:0.6rem 0.5rem; font-weight:700;">Filtro de Ubicación</td>
-            <td style="padding:0.6rem 0.5rem;">Compara contra stock disponible global de la ficha.</td>
-            <td style="padding:0.6rem 0.5rem;">Verificar siempre que el stock esté en <code>WH/Bodega PRIME</code>.</td>
+            <td style="padding:0.65rem 0.5rem; font-weight:700;">Exceso de Cantidad</td>
+            <td style="padding:0.65rem 0.5rem;">Publica nota en el Chatter: <em>"Scouting temprano, solo aviso"</em>.</td>
+            <td style="padding:0.65rem 0.5rem;">Alerta temprana que no bloquea la línea ni reserva stock.</td>
           </tr>
           <tr>
-            <td style="padding:0.6rem 0.5rem; font-weight:700;">Salida PDF</td>
-            <td style="padding:0.6rem 0.5rem;">Descarga directa en navegador (sin caché ni adjunto).</td>
-            <td style="padding:0.6rem 0.5rem;">Descargarlo de nuevo cuando se requiera compartir.</td>
+            <td style="padding:0.65rem 0.5rem; font-weight:700;">Ficha PDF</td>
+            <td style="padding:0.65rem 0.5rem;">Reporte QWeb de 1 página descargable.</td>
+            <td style="padding:0.65rem 0.5rem;">Se descarga en el navegador; no se archiva en los adjuntos del artículo.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>3. Buenas Prácticas para el Equipo de Producción</h2>
+    <h2>Buenas Prácticas y Paso al Pedido de Venta</h2>
 
     <div class="alert-box">
-      <div class="alert-title">📌 1. Nomenclatura Uniforme</div>
-      <p>Nunca dejes el artículo con el nombre por defecto <code>SCOUTING | Nuevo</code>. Mantener el formato con Cliente, Producción y Fecha facilita la búsqueda instantánea en Odoo.</p>
+      <div class="alert-title">📌 1. Nomenclatura Estandarizada</div>
+      <p>Mantener siempre la nomenclatura estandarizada para garantizar la búsqueda en el CRM.</p>
+    </div>
+
+    <div class="alert-box">
+      <div class="alert-title">📑 2. Usar Siempre la Plantilla Institucional</div>
+      <p>No crear artículos en blanco con el botón genérico "+ Nuevo artículo"; usar siempre la plantilla institucional con el botón <em>«Nuevo artículo PRIME (plantilla)»</em>.</p>
     </div>
 
     <div class="alert-box info">
-      <div class="alert-title">🚚 2. Traspaso al Pedido de Venta</div>
-      <p>Una vez el Scouting técnico está aprobado por la Dirección de Producción, el ejecutivo comercial abre la Oportunidad en el CRM y procede a generar el Pedido de Venta con las líneas acordadas.</p>
+      <div class="alert-title">🚀 3. Traspaso a Venta</div>
+      <p>Una vez aprobado el Scouting por la Dirección Técnica, el ejecutivo comercial abre la Oportunidad en el CRM y genera el Pedido de Venta formal con las líneas acordadas.</p>
+      
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-top:0.75rem; padding:0.75rem; background:#fff; border:1px solid #bfdbfe; border-radius:6px; font-size:0.85rem;">
+        <div style="text-align:center; flex:1;">
+          <strong>SCOUTING APROBADO</strong><br>
+          <span style="color:var(--text-muted);">Validado por Dirección Técnica.</span>
+        </div>
+        <div style="color:var(--imoves-blue); font-weight:800;">➔</div>
+        <div style="text-align:center; flex:1;">
+          <strong>OPORTUNIDAD EN CRM</strong><br>
+          <span style="color:var(--text-muted);">El ejecutivo la abre en CRM.</span>
+        </div>
+        <div style="color:var(--imoves-blue); font-weight:800;">➔</div>
+        <div style="text-align:center; flex:1;">
+          <strong>PEDIDO DE VENTA</strong><br>
+          <span style="color:var(--text-muted);">Se genera con las líneas acordadas.</span>
+        </div>
+      </div>
     </div>
 
   </main>
@@ -185,7 +228,7 @@
         <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
       </div>
       <div class="footer-sub">
-        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.0
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 1.0 Oficial
       </div>
     </div>
   </footer>
