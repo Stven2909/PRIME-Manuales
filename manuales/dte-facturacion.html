@@ -58,19 +58,28 @@ details[open] summary:after{content:"−"}
 details div{padding:0 14px 12px;font-size:14px}
 .cat{font-size:11px;color:var(--mute);font-weight:400;display:block}
 footer{max-width:960px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:var(--mute)}
+.btn-save-pdf-dte{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#fff;font-weight:700;font-size:.85rem;padding:.45rem .95rem;border-radius:8px;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;box-shadow:0 2px 5px rgba(15,23,42,.18);transition:all .2s ease}
+.btn-save-pdf-dte:hover{background:linear-gradient(135deg,#0284c7 0%,#0369a1 100%);transform:translateY(-1px)}
+.dte-nav-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:20px;border-top:1px solid var(--line)}
+.dte-nav-card{display:flex;flex-direction:column;gap:3px;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink);transition:all .15s ease}
+.dte-nav-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+@media print{.top-portal-bar,nav,.dte-nav-bottom{display:none!important}.card,.tw,.note{break-inside:avoid}}
 </style></head><body>
 
-<div style="background: #ffffff; padding: 0.85rem 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 9999; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);">
+<div class="top-portal-bar" style="background: #ffffff; padding: 0.85rem 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; position: sticky; top: 0; z-index: 9999; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);">
   <div style="display: flex; align-items: center; gap: 1.25rem;">
     <a href="../index.html" style="display:flex; align-items:center;">
-      <img src="../assets/images/logo-prime.png" style="height: 40px; object-fit: contain;">
+      <img src="../assets/images/logo-prime.png" style="height: 48px; object-fit: contain;" alt="Producciones Prime Logo">
     </a>
-    <div style="width: 1px; height: 26px; background: #e2e8f0;"></div>
+    <div style="width: 1.5px; height: 30px; background: #cbd5e1;"></div>
     <a href="https://i-moves.com" target="_blank" rel="noopener" style="display:flex; align-items:center;">
-      <img src="../assets/images/logo-imoves.png" style="height: 40px; object-fit: contain;">
+      <img src="../assets/images/logo-imoves.png" style="height: 44px; object-fit: contain;" alt="iMoves Apps Factory Logo">
     </a>
   </div>
-  <a href="../index.html" style="color: #0284c7; background: #f1f5f9; padding: 0.4rem 0.85rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.875rem; border: 1px solid #e2e8f0;">← Volver al Portal de Manuales</a>
+  <div style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+    <a href="../assets/docs/Manual_DTE_Facturacion_Electronica_PRIME.pdf" download class="btn-save-pdf-dte">📥 Guardar PDF</a>
+    <a href="../index.html" style="color: #0284c7; background: #f1f5f9; padding: 0.45rem 0.9rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 0.875rem; border: 1px solid #e2e8f0;">← Volver al Portal</a>
+  </div>
 </div>
 
 <header>
@@ -173,6 +182,10 @@ footer{max-width:960px;margin:0 auto;padding:0 20px 40px;font-size:12px;color:va
 <p class="lead">Escribe una palabra (por ejemplo “NRC”, “rechazado”, “QR”) o abre cada pregunta.</p>
 <input id="q" type="search" placeholder="Buscar una pregunta…" aria-label="Buscar">
 <div id="faq-list"></div><p id="none" class="lead" hidden>Sin resultados. Esa duda no está cubierta por el manual; conviene consultarla con el equipo técnico.</p></section>
+<div class="dte-nav-bottom">
+  <a href="../index.html" class="dte-nav-card"><small style="color:var(--mute);font-weight:700">← INICIO</small><strong>Volver al Portal de Manuales</strong></a>
+  <a href="m-01-kits.html" class="dte-nav-card" style="text-align:right"><small style="color:var(--mute);font-weight:700">SIGUIENTE →</small><strong>M-01: Kits y Equipos Complementarios</strong></a>
+</div>
 </main>
 <footer>Fuente: Manual de Usuario: Facturación Electrónica (DTE) en Odoo ERP, PRODUCCIONES PRIME, versión 1.0, noviembre 2026.</footer>
 <script>

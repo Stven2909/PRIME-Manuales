@@ -14,14 +14,17 @@
     <div class="header-container">
       <div class="logos-container">
         <a href="../index.html" class="logo-link">
-          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item logo-prime-header">
         </a>
         <div class="logo-divider"></div>
         <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
           <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
         </a>
       </div>
-      <a href="../index.html" class="back-link">← Volver al Portal</a>
+      <div class="header-actions">
+        <button type="button" onclick="window.print()" class="btn-save-pdf">📥 Guardar PDF</button>
+        <a href="../index.html" class="back-link">← Volver al Portal</a>
+      </div>
     </div>
   </header>
 
@@ -34,6 +37,12 @@
       </div>
       <h1>Manual M-03: Asignación de Proveedores y Logística en Cotizaciones</h1>
       <p class="subtitle">Clasificación de equipos propios vs. subarrendados y gestión de ubicaciones logísticas para producción.</p>
+      <div class="article-info-bar">
+        <span class="article-info-item">👤 <strong>Dirigido a:</strong> Productores &amp; Comercial</span>
+        <span class="article-info-item">🧩 <strong>Módulo:</strong> Ventas / Alquiler</span>
+        <span class="article-info-item">⏱️ <strong>Lectura:</strong> 5 min</span>
+        <span class="article-info-item">📄 <strong>Versión:</strong> 2.1</span>
+      </div>
     </div>
   </div>
 
@@ -94,6 +103,31 @@
       <p>Separar adecuadamente el proveedor por bloque permite que el director de producción sepa qué equipos deben retornar a PRIME y cuáles deben devolverse de inmediato a los proveedores subarrendados, evitando cobros de días adicionales de alquiler.</p>
     </div>
 
+    <h2>Checklist de Verificación Rápida</h2>
+    <div class="checklist-box">
+      <div class="checklist-header">
+        <div class="checklist-title">✅ Antes de confirmar el presupuesto</div>
+        <span class="checklist-counter">0 / 4 verificados</span>
+      </div>
+      <ul class="checklist-list">
+        <li class="checklist-item"><input type="checkbox"><span>Cada línea de equipo tiene definido su <strong>Proveedor / Bloque de Origen</strong> (<code>x_studio_proveedor_bloque</code>).</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Los equipos propios están asignados a <strong>PRODUCCIONES PRIME</strong> (salida desde <code>WH/Bodega PRIME</code>).</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Los equipos tercerizados (Kukulcán, Tebas u otros) tienen orden de compra coordinada.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>La <strong>Dirección de Entrega</strong> en la cabecera refleja el recinto exacto del evento.</span></li>
+      </ul>
+    </div>
+
+    <nav class="manual-nav" aria-label="Navegación entre manuales">
+      <a href="m-02-stock.html" class="manual-nav-btn prev">
+        <span class="manual-nav-label">← Anterior</span>
+        <span class="manual-nav-title">M-02: Consulta y Ajuste de Stock Real</span>
+      </a>
+      <a href="m-04-descuentos.html" class="manual-nav-btn next">
+        <span class="manual-nav-label">Siguiente →</span>
+        <span class="manual-nav-title">M-04: Gestión y Aprobación de Descuentos</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- Footer -->
@@ -106,10 +140,11 @@
         <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
       </div>
       <div class="footer-sub">
-        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.0
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.1
       </div>
     </div>
   </footer>
 
+  <script src="../assets/manual.js" defer></script>
 </body>
 </html>

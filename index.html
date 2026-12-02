@@ -14,7 +14,7 @@
     <div class="header-container">
       <div class="logos-container">
         <a href="index.html" class="logo-link">
-          <img src="assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+          <img src="assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item logo-prime-header">
         </a>
         <div class="logo-divider"></div>
         <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
@@ -132,10 +132,18 @@
       <div class="section-count" id="guideCount">10 guías disponibles</div>
     </div>
 
+    <div class="filter-pills" role="tablist" aria-label="Filtrar manuales por área">
+      <button type="button" class="filter-pill active" onclick="setCategory('all', this)">Todos (10)</button>
+      <button type="button" class="filter-pill" onclick="setCategory('ventas', this)">💼 Ventas &amp; Producción</button>
+      <button type="button" class="filter-pill" onclick="setCategory('inventario', this)">📦 Inventario &amp; Scouting</button>
+      <button type="button" class="filter-pill" onclick="setCategory('control', this)">🛡️ Gastos, Control &amp; Contactos</button>
+      <button type="button" class="filter-pill" onclick="setCategory('facturacion', this)">🧾 Facturación DTE</button>
+    </div>
+
     <div class="cards-grid" id="cardsGrid">
 
       <!-- Card: Facturación Electrónica DTE -->
-      <a href="manuales/dte-facturacion.html" class="card" data-tags="dte hacienda factura credito fiscal consumidor kukulcan emision qr pdf fiscal api facturacion">
+      <a href="manuales/dte-facturacion.html" class="card" data-category="facturacion" data-tags="dte hacienda factura credito fiscal consumidor kukulcan emision qr pdf fiscal api facturacion">
         <div class="card-top">
           <span class="card-tag tag-dte">Facturación Fiscal</span>
           <span class="card-code">DTE-01</span>
@@ -149,7 +157,7 @@
       </a>
 
       <!-- Card: M-01 Kits y Accesorios -->
-      <a href="manuales/m-01-kits.html" class="card" data-tags="inventario kit lista materiales ldm cables microfono accesorios acoples componentes produccion">
+      <a href="manuales/m-01-kits.html" class="card" data-category="inventario" data-tags="inventario kit lista materiales ldm cables microfono accesorios acoples componentes produccion">
         <div class="card-top">
           <span class="card-tag tag-inv">Inventario & Catálogo</span>
           <span class="card-code">M-01</span>
@@ -163,7 +171,7 @@
       </a>
 
       <!-- Card: M-02 Ajuste de Stock -->
-      <a href="manuales/m-02-stock.html" class="card" data-tags="inventario stock existencias bodega prime quant ajuste conteo cantidad real acoples ubicacion">
+      <a href="manuales/m-02-stock.html" class="card" data-category="inventario" data-tags="inventario stock existencias bodega prime quant ajuste conteo cantidad real acoples ubicacion">
         <div class="card-top">
           <span class="card-tag tag-inv">Inventario & Bodega</span>
           <span class="card-code">M-02</span>
@@ -177,7 +185,7 @@
       </a>
 
       <!-- Card: M-03 Alquileres y Proveedores -->
-      <a href="manuales/m-03-alquiler.html" class="card" data-tags="ventas cotizacion presupuesto alquiler proveedor bloque kukulcan tebas direccion productor logistica">
+      <a href="manuales/m-03-alquiler.html" class="card" data-category="ventas" data-tags="ventas cotizacion presupuesto alquiler proveedor bloque kukulcan tebas direccion productor logistica">
         <div class="card-top">
           <span class="card-tag tag-ventas">Ventas & Alquiler</span>
           <span class="card-code">M-03</span>
@@ -191,7 +199,7 @@
       </a>
 
       <!-- Card: M-04 Descuentos en Cotizaciones -->
-      <a href="manuales/m-04-descuentos.html" class="card" data-tags="ventas cotizacion descuento aprobacion rechazo estandar especial porcentaje gerencia productor comercial s00095">
+      <a href="manuales/m-04-descuentos.html" class="card" data-category="ventas" data-tags="ventas cotizacion descuento aprobacion rechazo estandar especial porcentaje gerencia productor comercial s00095">
         <div class="card-top">
           <span class="card-tag tag-ventas">Ventas & Comercial</span>
           <span class="card-code">M-04</span>
@@ -205,7 +213,7 @@
       </a>
 
       <!-- Card: M-05 Scouting Técnico -->
-      <a href="manuales/m-05-scouting.html" class="card" data-tags="operaciones preventa scouting knowledge informacion ficha tecnica stock disponibles propio aviso audio luces tarimas generador">
+      <a href="manuales/m-05-scouting.html" class="card" data-category="inventario" data-tags="operaciones preventa scouting knowledge informacion ficha tecnica stock disponibles propio aviso audio luces tarimas generador">
         <div class="card-top">
           <span class="card-tag tag-inv">Operaciones & Preventa</span>
           <span class="card-code">M-05</span>
@@ -219,7 +227,7 @@
       </a>
 
       <!-- Card: M-06 Cotización Excel -->
-      <a href="manuales/m-06-cotizacion-excel.html" class="card" data-tags="ventas produccion cotizacion excel sheets google drive webhook appsscript costos evento lista equipo presupuesto cot-03">
+      <a href="manuales/m-06-cotizacion-excel.html" class="card" data-category="ventas" data-tags="ventas produccion cotizacion excel sheets google drive webhook appsscript costos evento lista equipo presupuesto cot-03">
         <div class="card-top">
           <span class="card-tag tag-ventas">Ventas & Producción</span>
           <span class="card-code">M-06</span>
@@ -233,7 +241,7 @@
       </a>
 
       <!-- Card: M-07 Gastos de Evento -->
-      <a href="manuales/m-07-gastos-evento.html" class="card" data-tags="gastos operaciones viaticos evento s00095 solicitar gasto personal eventual liquidacion apr01 aprobacion gas-03 gas-08 pdf">
+      <a href="manuales/m-07-gastos-evento.html" class="card" data-category="control" data-tags="gastos operaciones viaticos evento s00095 solicitar gasto personal eventual liquidacion apr01 aprobacion gas-03 gas-08 pdf">
         <div class="card-top">
           <span class="card-tag tag-operaciones">Gastos & Operaciones</span>
           <span class="card-code">M-07</span>
@@ -247,7 +255,7 @@
       </a>
 
       <!-- Card: M-08 Aprobaciones APR-01 -->
-      <a href="manuales/m-08-aprobaciones-apr01.html" class="card" data-tags="aprobaciones gerencia control gastos compras apr01 umbral 1000 carlos ricardo adriana candado autorizacion">
+      <a href="manuales/m-08-aprobaciones-apr01.html" class="card" data-category="control" data-tags="aprobaciones gerencia control gastos compras apr01 umbral 1000 carlos ricardo adriana candado autorizacion">
         <div class="card-top">
           <span class="card-tag tag-admin">Gerencia & Control</span>
           <span class="card-code">M-08</span>
@@ -261,7 +269,7 @@
       </a>
 
       <!-- Card: M-09 Contactos, Proveedores y Empleados -->
-      <a href="manuales/m-09-contactos-empleados.html" class="card" data-tags="contactos proveedores empleados personal staff eventual con01 con04 con05 con06 duplicados bancos respartner hremployee">
+      <a href="manuales/m-09-contactos-empleados.html" class="card" data-category="control" data-tags="contactos proveedores empleados personal staff eventual con01 con04 con05 con06 duplicados bancos respartner hremployee">
         <div class="card-top">
           <span class="card-tag tag-admin">Administración & Datos Maestros</span>
           <span class="card-code">M-09</span>
@@ -293,14 +301,27 @@
   </footer>
 
   <script>
+    let currentCategory = 'all';
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterCards();
+    }
+
     function filterCards() {
-      const input = document.getElementById('searchInput').value.toLowerCase();
+      const input = document.getElementById('searchInput').value.toLowerCase().trim();
       const cards = document.querySelectorAll('.card');
       let visibleCount = 0;
 
       cards.forEach(card => {
-        const text = (card.innerText + ' ' + card.getAttribute('data-tags')).toLowerCase();
-        if (text.includes(input)) {
+        const text = (card.innerText + ' ' + (card.getAttribute('data-tags') || '')).toLowerCase();
+        const cat = card.getAttribute('data-category') || 'all';
+        const matchText = !input || text.includes(input);
+        const matchCat = currentCategory === 'all' || cat === currentCategory;
+
+        if (matchText && matchCat) {
           card.style.display = 'flex';
           visibleCount++;
         } else {
@@ -310,7 +331,7 @@
 
       const countEl = document.getElementById('guideCount');
       if (countEl) {
-        countEl.innerText = visibleCount === 1 ? '1 guía encontrada' : `${visibleCount} guías encontradas`;
+        countEl.innerText = visibleCount === 1 ? '1 guía encontrada' : `${visibleCount} guías disponibles`;
       }
     }
   </script>

@@ -14,14 +14,17 @@
     <div class="header-container">
       <div class="logos-container">
         <a href="../index.html" class="logo-link">
-          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item logo-prime-header">
         </a>
         <div class="logo-divider"></div>
         <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
           <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
         </a>
       </div>
-      <a href="../index.html" class="back-link">← Volver al Portal</a>
+      <div class="header-actions">
+        <a href="../assets/docs/Manual_M-05_Scouting_Control_Stock_PRIME.pdf" download class="btn-save-pdf">📥 Guardar PDF</a>
+        <a href="../index.html" class="back-link">← Volver al Portal</a>
+      </div>
     </div>
   </header>
 
@@ -34,6 +37,12 @@
       </div>
       <h1>Manual M-05: Levantamiento Técnico de Scouting y Control de Stock</h1>
       <p class="subtitle">Guía operativa en Odoo Información (Knowledge) para la creación de fichas de evento, selección de equipos propios y emisión de la Ficha Técnica PDF.</p>
+      <div class="article-info-bar">
+        <span class="article-info-item">👤 <strong>Dirigido a:</strong> Producción &amp; Operaciones</span>
+        <span class="article-info-item">🧩 <strong>Módulo:</strong> Información (Knowledge) &amp; CRM</span>
+        <span class="article-info-item">⏱️ <strong>Lectura:</strong> 6 min</span>
+        <span class="article-info-item">📄 <strong>Versión:</strong> 2.1</span>
+      </div>
     </div>
   </div>
 
@@ -181,9 +190,6 @@
         </tbody>
       </table>
     </div>
-        </tbody>
-      </table>
-    </div>
 
     <h2>Buenas Prácticas y Paso al Pedido de Venta</h2>
 
@@ -219,6 +225,31 @@
       </div>
     </div>
 
+    <h2>Checklist de Verificación Rápida</h2>
+    <div class="checklist-box">
+      <div class="checklist-header">
+        <div class="checklist-title">✅ Antes de pasar el Scouting a Pedido de Venta</div>
+        <span class="checklist-counter">0 / 4 verificados</span>
+      </div>
+      <ul class="checklist-list">
+        <li class="checklist-item"><input type="checkbox"><span>Se creó usando <strong>«Nuevo artículo PRIME (plantilla)»</strong> (no un artículo en blanco).</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Están completos los datos del evento (cliente, recinto, fecha, aforo) y vínculo al CRM.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se revisaron las alertas de stock en el Chatter si algún equipo excedió lo disponible.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se descargó la <strong>Ficha de Scouting PDF</strong> para aprobación de Dirección Técnica.</span></li>
+      </ul>
+    </div>
+
+    <nav class="manual-nav" aria-label="Navegación entre manuales">
+      <a href="m-04-descuentos.html" class="manual-nav-btn prev">
+        <span class="manual-nav-label">← Anterior</span>
+        <span class="manual-nav-title">M-04: Gestión y Aprobación de Descuentos</span>
+      </a>
+      <a href="m-06-cotizacion-excel.html" class="manual-nav-btn next">
+        <span class="manual-nav-label">Siguiente →</span>
+        <span class="manual-nav-title">M-06: Generación de Cotización Excel</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- Footer -->
@@ -231,10 +262,11 @@
         <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
       </div>
       <div class="footer-sub">
-        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 1.0 Oficial
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.1
       </div>
     </div>
   </footer>
 
+  <script src="../assets/manual.js" defer></script>
 </body>
 </html>

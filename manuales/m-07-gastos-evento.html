@@ -14,14 +14,17 @@
     <div class="header-container">
       <div class="logos-container">
         <a href="../index.html" class="logo-link">
-          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item logo-prime-header">
         </a>
         <div class="logo-divider"></div>
         <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
           <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
         </a>
       </div>
-      <a href="../index.html" class="back-link">← Volver al Portal</a>
+      <div class="header-actions">
+        <button type="button" onclick="window.print()" class="btn-save-pdf">📥 Guardar PDF</button>
+        <a href="../index.html" class="back-link">← Volver al Portal</a>
+      </div>
     </div>
   </header>
 
@@ -34,6 +37,12 @@
       </div>
       <h1>Manual M-07: Solicitud, Desglose y Liquidación de Gastos de Evento</h1>
       <p class="subtitle">Flujo integral desde el botón «Solicitar Gasto» en el Pedido de Venta, registro estructurado de viáticos y personal eventual, control por umbrales APR-01 y reporte oficial de liquidación.</p>
+      <div class="article-info-bar">
+        <span class="article-info-item">👤 <strong>Dirigido a:</strong> Productores &amp; Administración</span>
+        <span class="article-info-item">🧩 <strong>Módulo:</strong> Ventas / Gastos / Aprobaciones</span>
+        <span class="article-info-item">⏱️ <strong>Lectura:</strong> 6 min</span>
+        <span class="article-info-item">📄 <strong>Versión:</strong> 2.1</span>
+      </div>
     </div>
   </div>
 
@@ -283,20 +292,50 @@
       <p><strong>Insumos de Mantenimiento (GAS-06):</strong> Es para repuestos de equipo técnico propio (focos de luces, conectores Speakon, cables, pintura de tarimas). <br><strong>Ferretería / Suministros de Evento:</strong> Es para compras consumibles del montaje específico del cliente (cinta gaffer, baterías, cinchos plásticos).</p>
     </div>
 
-    <!-- Navegación entre manuales -->
-    <div style="display:flex; justify-content:space-between; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border);">
-      <a href="m-06-cotizacion-excel.html" class="back-link">← Anterior: M-06 Cotización Excel</a>
-      <a href="m-08-aprobaciones-apr01.html" class="back-link" style="color:var(--primary); font-weight:600;">Siguiente: M-08 Aprobaciones APR-01 →</a>
+    <h2>7. Checklist de Verificación Rápida</h2>
+    <div class="checklist-box">
+      <div class="checklist-header">
+        <div class="checklist-title">✅ Antes de enviar a liquidación y caja</div>
+        <span class="checklist-counter">0 / 5 verificados</span>
+      </div>
+      <ul class="checklist-list">
+        <li class="checklist-item"><input type="checkbox"><span>El gasto fue creado desde el botón <strong>«Solicitar Gasto»</strong> del Pedido de Venta confirmado.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>La cabecera conserva la categoría <code>[GC-EVENTO] Gasto Consolidado de Evento</code> y los montos se ingresaron en la tabla de detalle.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se registró el <strong>Staff Eventual</strong> y los <strong>Productores Fijos</strong> participantes.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>La solicitud <strong>APR-01</strong> ya cuenta con la aprobación de Gerencia correspondiente.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se imprimió el PDF de liquidación y se recabaron las 3 firmas manuscritas obligatorias.</span></li>
+      </ul>
     </div>
+
+    <!-- Navegación entre manuales -->
+    <nav class="manual-nav" aria-label="Navegación entre manuales">
+      <a href="m-06-cotizacion-excel.html" class="manual-nav-btn prev">
+        <span class="manual-nav-label">← Anterior</span>
+        <span class="manual-nav-title">M-06: Generación de Cotización Excel</span>
+      </a>
+      <a href="m-08-aprobaciones-apr01.html" class="manual-nav-btn next">
+        <span class="manual-nav-label">Siguiente →</span>
+        <span class="manual-nav-title">M-08: Aprobaciones Internas APR-01</span>
+      </a>
+    </nav>
 
   </main>
 
   <!-- Footer -->
-  <footer style="margin-top:3rem; padding:2rem 0; background:var(--bg-subtle); border-top:1px solid var(--border); text-align:center;">
-    <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">
-      © 2026 PRODUCCIONES PRIME, S.A. DE C.V. — Sistema de Gestión Operativa Odoo 19 Enterprise. Implementado por <a href="https://i-moves.com" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none;">iMoves Apps Factory</a>.
-    </p>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Implementado y gestionado por</span>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">iMoves Apps Factory</a>
+        <span>para</span>
+        <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
+      </div>
+      <div class="footer-sub">
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.1
+      </div>
+    </div>
   </footer>
 
+  <script src="../assets/manual.js" defer></script>
 </body>
 </html>

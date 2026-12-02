@@ -14,14 +14,17 @@
     <div class="header-container">
       <div class="logos-container">
         <a href="../index.html" class="logo-link">
-          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item logo-prime-header">
         </a>
         <div class="logo-divider"></div>
         <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
           <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
         </a>
       </div>
-      <a href="../index.html" class="back-link">← Volver al Portal</a>
+      <div class="header-actions">
+        <a href="../assets/docs/Manual_M-06_Cotizacion_Excel_Google_Sheets_PRIME.pdf" download class="btn-save-pdf">📥 Guardar PDF</a>
+        <a href="../index.html" class="back-link">← Volver al Portal</a>
+      </div>
     </div>
   </header>
 
@@ -34,6 +37,12 @@
       </div>
       <h1>Manual M-06: Generación de Cotización Excel y Sincronización Google Sheets</h1>
       <p class="subtitle">Automatización entre Odoo 19 y Google Apps Script para la creación dinámica del presupuesto oficial en hojas EVENTO, LISTA DE EQUIPO y COSTOS.</p>
+      <div class="article-info-bar">
+        <span class="article-info-item">👤 <strong>Dirigido a:</strong> Productores &amp; Comercial</span>
+        <span class="article-info-item">🧩 <strong>Módulo:</strong> Ventas + Google Sheets</span>
+        <span class="article-info-item">⏱️ <strong>Lectura:</strong> 5 min</span>
+        <span class="article-info-item">📄 <strong>Versión:</strong> 2.1</span>
+      </div>
     </div>
   </div>
 
@@ -232,6 +241,31 @@
       <p style="font-weight:600;">La pestaña COSTOS es confidencial y no debe enviarse al cliente final. Entregar únicamente la hoja EVENTO en PDF.</p>
     </div>
 
+    <h2>Checklist de Verificación Rápida</h2>
+    <div class="checklist-box">
+      <div class="checklist-header">
+        <div class="checklist-title">✅ Antes de enviar la cotización al cliente</div>
+        <span class="checklist-counter">0 / 4 verificados</span>
+      </div>
+      <ul class="checklist-list">
+        <li class="checklist-item"><input type="checkbox"><span>Se revisaron totales, bloques de servicio y condición de pago en Odoo antes de pulsar «Generar Excel».</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se abrió el archivo desde el botón azul <strong>«Ver cotización Excel»</strong> con cuenta corporativa PRIME.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se validó la Fecha de Vencimiento y el Total General en la pestaña <strong>EVENTO</strong>.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Se exportó a PDF <strong>únicamente la hoja EVENTO</strong> (sin incluir COSTOS ni LISTA DE EQUIPO).</span></li>
+      </ul>
+    </div>
+
+    <nav class="manual-nav" aria-label="Navegación entre manuales">
+      <a href="m-05-scouting.html" class="manual-nav-btn prev">
+        <span class="manual-nav-label">← Anterior</span>
+        <span class="manual-nav-title">M-05: Scouting Técnico y Stock</span>
+      </a>
+      <a href="m-07-gastos-evento.html" class="manual-nav-btn next">
+        <span class="manual-nav-label">Siguiente →</span>
+        <span class="manual-nav-title">M-07: Gastos de Evento y Liquidación</span>
+      </a>
+    </nav>
+
   </main>
 
   <!-- Footer -->
@@ -244,10 +278,11 @@
         <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
       </div>
       <div class="footer-sub">
-        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 1.0 Oficial
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.1
       </div>
     </div>
   </footer>
 
+  <script src="../assets/manual.js" defer></script>
 </body>
 </html>

@@ -14,14 +14,17 @@
     <div class="header-container">
       <div class="logos-container">
         <a href="../index.html" class="logo-link">
-          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item">
+          <img src="../assets/images/logo-prime.png" alt="Producciones Prime Logo" class="logo-item logo-prime-header">
         </a>
         <div class="logo-divider"></div>
         <a href="https://i-moves.com" target="_blank" rel="noopener" class="logo-link">
           <img src="../assets/images/logo-imoves.png" alt="iMoves Apps Factory Logo" class="logo-item">
         </a>
       </div>
-      <a href="../index.html" class="back-link">← Volver al Portal</a>
+      <div class="header-actions">
+        <button type="button" onclick="window.print()" class="btn-save-pdf">📥 Guardar PDF</button>
+        <a href="../index.html" class="back-link">← Volver al Portal</a>
+      </div>
     </div>
   </header>
 
@@ -34,6 +37,12 @@
       </div>
       <h1>Manual M-08: Aprobaciones Internas de Compras y Gastos (Flujo APR-01)</h1>
       <p class="subtitle">Mecanismo estricto de control financiero por umbral de $1,000 USD para gastos de evento y compras de equipos, automatizado en Odoo 19 con candados bloqueantes.</p>
+      <div class="article-info-bar">
+        <span class="article-info-item">👤 <strong>Dirigido a:</strong> Gerencia &amp; Productores</span>
+        <span class="article-info-item">🧩 <strong>Módulo:</strong> Aprobaciones / Gastos / Compras</span>
+        <span class="article-info-item">⏱️ <strong>Lectura:</strong> 5 min</span>
+        <span class="article-info-item">📄 <strong>Versión:</strong> 2.1</span>
+      </div>
     </div>
   </div>
 
@@ -271,20 +280,49 @@
       <p>El sistema lo maneja de forma automática. Al guardar, la Server Action 1051 detecta que superó los $1,000, cambia la categoría a <code>APR-01 Gasto &gt;= $1,000</code> y reasigna la solicitud directamente a Carlos Andrés López Granados.</p>
     </div>
 
-    <!-- Navegación entre manuales -->
-    <div style="display:flex; justify-content:space-between; margin-top:3rem; padding-top:1.5rem; border-top:1px solid var(--border);">
-      <a href="m-07-gastos-evento.html" class="back-link">← Anterior: M-07 Gastos de Evento</a>
-      <a href="m-09-contactos-empleados.html" class="back-link" style="color:var(--primary); font-weight:600;">Siguiente: M-09 Contactos y Empleados →</a>
+    <h2>5. Checklist de Verificación Rápida</h2>
+    <div class="checklist-box">
+      <div class="checklist-header">
+        <div class="checklist-title">✅ Verificación del flujo de aprobación APR-01</div>
+        <span class="checklist-counter">0 / 4 verificados</span>
+      </div>
+      <ul class="checklist-list">
+        <li class="checklist-item"><input type="checkbox"><span>El monto total del gasto o compra está guardado y actualizado antes de pedir firma.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Si el monto es <strong>&lt; $1,000</strong>, aprobaron tanto <strong>Ricardo Castillo</strong> como <strong>Adriana Calderón</strong>.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>Si el monto es <strong>≥ $1,000</strong> (incluyendo $1,000 exactos), aprobó <strong>Carlos López</strong>.</span></li>
+        <li class="checklist-item"><input type="checkbox"><span>La solicitud APR-01 figura como <strong>Aprobada</strong>, liberando el candado en Gastos/Compras.</span></li>
+      </ul>
     </div>
+
+    <!-- Navegación entre manuales -->
+    <nav class="manual-nav" aria-label="Navegación entre manuales">
+      <a href="m-07-gastos-evento.html" class="manual-nav-btn prev">
+        <span class="manual-nav-label">← Anterior</span>
+        <span class="manual-nav-title">M-07: Gastos de Evento y Liquidación</span>
+      </a>
+      <a href="m-09-contactos-empleados.html" class="manual-nav-btn next">
+        <span class="manual-nav-label">Siguiente →</span>
+        <span class="manual-nav-title">M-09: Contactos, Proveedores y Empleados</span>
+      </a>
+    </nav>
 
   </main>
 
   <!-- Footer -->
-  <footer style="margin-top:3rem; padding:2rem 0; background:var(--bg-subtle); border-top:1px solid var(--border); text-align:center;">
-    <p style="font-size:0.85rem; color:var(--text-secondary); margin:0;">
-      © 2026 PRODUCCIONES PRIME, S.A. DE C.V. — Sistema de Gestión Operativa Odoo 19 Enterprise. Implementado por <a href="https://i-moves.com" target="_blank" rel="noopener" style="color:var(--primary); text-decoration:none;">iMoves Apps Factory</a>.
-    </p>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-creds">
+        <span>Implementado y gestionado por</span>
+        <a href="https://i-moves.com" target="_blank" rel="noopener">iMoves Apps Factory</a>
+        <span>para</span>
+        <strong>PRODUCCIONES PRIME, S.A. DE C.V.</strong>
+      </div>
+      <div class="footer-sub">
+        Sistema ERP Odoo 19 Enterprise · El Salvador · Versión Documental 2.1
+      </div>
+    </div>
   </footer>
 
+  <script src="../assets/manual.js" defer></script>
 </body>
 </html>
